@@ -32,6 +32,8 @@ BuyerRehearsal — репетиция первого B2B-звонка с кон�
 
 SalesShortcut подтверждён как [Grand Prize Google Cloud ADK](https://googlecloudmultiagents.devpost.com/updates/35783-and-the-winners-are), но публичный репозиторий самого проекта пока не подтверждён. Ищи его дополнительно, прежде чем предлагать код.
 
+В [правилах Nebius x NVIDIA Global AI Hackathon 2026](https://nebiusglobalaihackathon.devpost.com/rules) объявление победителей запланировано примерно на 25 января 2027 года. Близкие по теме заявки того события, включая [Rehearsal](https://devpost.com/software/rehearsal-n19b4h), пока не считаются подтверждёнными победителями. Ищи работы с уже опубликованными итогами других соревнований.
+
 ## Наш GitHub
 
 - Репозиторий `https://github.com/uasper1-lgtm/buyerrehearsal` пока приватный.
