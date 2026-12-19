@@ -454,6 +454,7 @@
   "talk.gesture": "Presenta una opción con cada palma abierta y luego baja las manos.",
   "talk.frame": "Retrocede un poco para mantener la cara en el encuadre.",
   "talk.need": "Activa el reconocimiento de voz o escribe tu respuesta.",
+  "talk.short": "Di una frase completa para que el comprador tenga algo a lo que responder.",
   "talk.device": "Dispositivo no disponible. Revisa los permisos o escribe.",
   "talk.speaking": "Mira está hablando",
   "talk.characters": "Caracteres",

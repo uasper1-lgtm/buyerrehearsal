@@ -441,6 +441,12 @@ export function studio(app, state, meeting, mode, saveReport) {
   }
 
   const lastWords = () => segments.filter(x=>x.role==='learner' && x.start_ms!=null && x.end_ms>=ms()-25000);
+  const noise = /^(?:(?:hi|hey|hello|yo|hi there|hello there|test|testing|check|okay|ok|thanks|thank you|bye|goodbye|привет|здравствуй(те)?|тест|проверка|спасибо|пока|hola|gracias|adios|你好|谢谢|再见)[\s.!?,…]*)+$/iu;
+  const meaningful = (text) => {
+    const clean = String(text || '').trim();
+    if (clean.replace(/[^\p{L}\p{N}]/gu, '').length < 3) return false;
+    return !noise.test(clean);
+  };
   function coachTip() {
     const recent = lastWords();
     const line = recent.map(x=>x.text).join(' ');
@@ -475,6 +481,7 @@ export function studio(app, state, meeting, mode, saveReport) {
       const typed = field.value.trim();
       const line = [currentLine,typed].join(' ').trim();
       if (!line) { status(tr('talk.need'));field.focus();return; }
+      if (!meaningful(line)) { status(tr('talk.short'));field.focus();return; }
       silence();
       clearTimeout(replyTimer);
       if(typed)append('learner',typed,null,null);
@@ -564,6 +571,7 @@ export function studio(app, state, meeting, mode, saveReport) {
           interimText += text + ' ';
           continue;
         }
+        if (!meaningful(text)) continue;
         finalText += ' ' + text;
         currentLine = (currentLine+' '+text).trim();
         const nowMs = ms();

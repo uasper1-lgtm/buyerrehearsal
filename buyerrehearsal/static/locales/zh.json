@@ -454,6 +454,7 @@
   "talk.gesture": "比较两个选项时，左右手掌依次摊开，然后放下。",
   "talk.frame": "稍微后退，让脸留在画面中。",
   "talk.need": "请开启语音识别或输入回答。",
+  "talk.short": "请说完整的一句话，让买家有内容可以回应。",
   "talk.device": "设备不可用。请检查权限或打字回答。",
   "talk.speaking": "米拉正在说话",
   "talk.characters": "汉字",

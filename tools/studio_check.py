@@ -15,6 +15,43 @@ class StudioTest(StaticLiveServerTestCase):
         with patch.dict(os.environ, {"PRACTICE_URL": self.live_server_url}):
             runpy.run_module("tools.browser_check", run_name="__main__")
 
+    def test_trivial_speech_is_not_a_turn(self):
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(
+                channel="chrome",
+                args=[
+                    "--use-fake-device-for-media-stream",
+                    "--use-fake-ui-for-media-stream",
+                    "--enable-unsafe-swiftshader",
+                ],
+            )
+            page = browser.new_page()
+            page.add_init_script("""
+              window.instances = [];
+              window.SpeechRecognition = class {
+                start(){ instances.push(this); this.running = true }
+                abort(){ this.running = false }
+                result(transcript){
+                  this.onresult({resultIndex:0, results:[{0:{transcript}, isFinal:true}]})
+                }
+              }
+              speechSynthesis.speak = utterance => { utterance.onstart?.(); setTimeout(() => utterance.onend?.(), 40) }
+            """)
+            page.goto(self.live_server_url + "/#studio")
+            page.locator("#audio-only").click()
+            page.locator("#start").wait_for(state="visible")
+            page.locator("#speech").check()
+            page.locator("#start").click()
+            page.wait_for_function("instances.length > 0")
+            page.wait_for_function("document.querySelector('#status').textContent.includes('Your turn')")
+            prompt = page.locator("#prompt").inner_text()
+            page.evaluate("instances[0].result('HI')")
+            page.wait_for_timeout(4000)
+            self.assertEqual(page.locator("#prompt").inner_text(), prompt)
+            self.assertEqual(page.locator(".segment-live.learner").count(), 0)
+            self.assertNotIn("HI", page.locator("#live-transcript").inner_text())
+            browser.close()
+
     def test_speech_lifecycle(self):
         with sync_playwright() as pw:
             browser = pw.chromium.launch(
