@@ -1,0 +1,24 @@
+[project]
+name = "buyerrehearsal"
+version = "0.1.0"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "django>=5.2,<5.3",
+    "tzdata",
+    "psycopg[binary]>=3.2",
+    "httpx>=0.27,<1",
+    "whitenoise>=6.8",
+    "pydantic>=2.10,<3",
+    "uagents-core>=0.4.13",
+    "waitress>=3.0.2,<4",
+]
+
+[dependency-groups]
+dev = ["playwright", "ruff"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint.per-file-ignores]
+"buyerrehearsal/models.py" = ["RUF012"] # Django Meta constraints are class configuration.
+"buyerrehearsal/migrations/*.py" = ["RUF012"] # Django generates class-level operations and dependencies.

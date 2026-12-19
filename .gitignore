@@ -1,0 +1,11 @@
+.venv/
+.env
+*.sqlite3*
+__pycache__/
+*.pyc
+.ruff_cache/
+staticfiles/
+node_modules/
+.local/
+*.log
+buyerrehearsal/static/vision/

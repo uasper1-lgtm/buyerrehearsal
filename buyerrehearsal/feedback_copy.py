@@ -1,0 +1,141 @@
+"""Additional debrief copy keyed by observation, then UI locale."""
+
+_MESSAGES = {
+    "strength.pause": (
+        "A pause of at least 1.5 seconds was detected.",
+        "В речи зафиксирована пауза от 1,5 секунды.",
+        "检测到一次至少 1.5 秒的停顿。",
+        "Se detectó una pausa de al menos 1,5 segundos.",
+        "Кемінде 1,5 секундтық үзіліс тіркелді.",
+    ),
+    "improve.pause": (
+        "Try a pause before the key point.",
+        "Попробуй паузу перед ключевой мыслью.",
+        "试着在重点之前停顿。",
+        "Prueba a hacer una pausa antes de la idea clave.",
+        "Негізгі ойдың алдында кідіріп көр.",
+    ),
+    "why.pause": (
+        "A brief silence gives the audience time to follow your point.",
+        "Короткая тишина даёт слушателю время понять сказанное.",
+        "短暂停顿能让听众有时间理解你的话。",
+        "Un silencio breve da tiempo para asimilar la idea.",
+        "Қысқа үзіліс тыңдаушыға айтылған ойды түсінуге уақыт береді.",
+    ),
+    "improve.gesture": (
+        "A hand was visible here. Try one deliberate gesture.",
+        "Здесь была видна рука. Попробуй один точный жест.",
+        "此处画面中出现了手。试着用一个明确的手势。",
+        "Aquí se vio una mano. Prueba un gesto intencionado.",
+        "Осы сәтте қолың көрінді. Бір нақты қимыл жасап көр.",
+    ),
+    "why.gesture": (
+        "One movement can highlight a key word. The camera only confirms visibility.",
+        "Одно движение может выделить важное слово. Камера подтверждает только видимость руки.",
+        "一个动作可以强调关键词。镜头只能确认手是否可见。",
+        "Un movimiento puede destacar una palabra. La cámara solo confirma que se vio la mano.",
+        "Бір қимыл маңызды сөзді айқындай алады. Камера тек қолдың көрінгенін растайды.",
+    ),
+    "exercise.gesture": (
+        "Repeat the line. Open your palm on the key word, then let your hand rest.",
+        "Повтори фразу. На ключевом слове раскрой ладонь и спокойно опусти руку.",
+        "重复这句话。在关键词处张开手掌，然后让手自然落下。",
+        "Repite la frase. Abre la palma al decir la palabra clave y relaja la mano.",
+        "Сөйлемді қайтала. Негізгі сөзді айтқанда алақаныңды ашып, қолыңды жай түсір.",
+    ),
+    "exercise.contrast": (
+        "Place one option to your left and the other to your right. Pause between them.",
+        "Покажи один вариант слева, другой справа. Между ними сделай паузу.",
+        "一个选项用左侧手势表示，另一个用右侧。中间稍作停顿。",
+        "Sitúa una opción a la izquierda y la otra a la derecha. Haz una pausa entre ambas.",
+        "Бір нұсқаны сол жақта, екіншісін оң жақта көрсет. Арасында кідір.",
+    ),
+    "improve.framing": (
+        "The camera rarely detected a single face.",
+        "Камера редко различала одно лицо в кадре.",
+        "镜头很少能检测到单张人脸。",
+        "La cámara pocas veces detectó una sola cara.",
+        "Камера кадрдан бір ғана бетті сирек анықтады.",
+    ),
+    "improve.hands": (
+        "Try framing a comparison with your hands.",
+        "Попробуй показать сравнение руками.",
+        "试着用手势呈现对比。",
+        "Prueba a mostrar el contraste con las manos.",
+        "Салыстыруды қолмен көрсетіп көр.",
+    ),
+    "why.hands": (
+        "No hands were detected. A wider frame may help.",
+        "Камера не распознала руки. Попробуй расширить кадр.",
+        "未检测到手部。可尝试扩大取景范围。",
+        "No se detectaron manos. Prueba con un encuadre más amplio.",
+        "Камера қолды анықтамады. Кадрды кеңейтіп көр.",
+    ),
+    "improve.promise": (
+        "Check the wording of this possible commitment.",
+        "Проверь, не звучит ли эта фраза как обещание.",
+        "检查这句话是否听起来像承诺。",
+        "Comprueba si esta frase se puede interpretar como un compromiso.",
+        "Бұл сөздің уәде сияқты естілетінін тексер.",
+    ),
+    "why.promise": (
+        "A listener may take an unconditional statement literally.",
+        "Слушатель может понять безусловное утверждение буквально.",
+        "听众可能会把没有附加条件的话当真。",
+        "El público puede interpretar literalmente una afirmación sin condiciones.",
+        "Тыңдаушы шартсыз айтылған сөзді тура мағынада түсінуі мүмкін.",
+    ),
+    "improve.filler": (
+        "Try this line without the possible filler.",
+        "Попробуй произнести фразу без возможного слова-паразита.",
+        "试着去掉可能的填充词，再说一次。",
+        "Prueba esta frase sin la posible muletilla.",
+        "Бұл сөйлемді ықтимал қыстырма сөзсіз айтып көр.",
+    ),
+    "improve.next": (
+        "Make the next step explicit.",
+        "Сформулируй следующий шаг точнее.",
+        "把下一步说得更明确。",
+        "Concreta el siguiente paso.",
+        "Келесі қадамды нақтыла.",
+    ),
+    "improve.no_example": (
+        "Give the audience an example they can check.",
+        "Добавь пример, который слушатель сможет проверить.",
+        "给听众一个可以验证的例子。",
+        "Incluye un ejemplo que se pueda comprobar.",
+        "Тыңдаушы тексере алатын мысал келтір.",
+    ),
+    "improve.pace": (
+        "Try a slower take and compare.",
+        "Попробуй повторить медленнее и сравни.",
+        "试着放慢语速，再做对比。",
+        "Prueba un intento más lento y compara.",
+        "Баяу қайталап, салыстырып көр.",
+    ),
+    "summary.no_transcript": (
+        "Voice and video measurements are available without a transcript.",
+        "Есть замеры голоса и видео. Расшифровки нет.",
+        "有声音和画面数据，暂无文字记录。",
+        "Hay datos de voz y vídeo, sin transcripción.",
+        "Дауыс пен бейне өлшемдері бар. Мәтін жоқ.",
+    ),
+    "limits.zh_units": (
+        "Chinese length uses characters. No words-per-minute estimate.",
+        "В китайском тексте считаются иероглифы. Темп в словах не оценивается.",
+        "中文长度按汉字计，不估算每分钟词数。",
+        "El texto chino se mide en caracteres, sin estimar palabras por minuto.",
+        "Қытай мәтіні иероглифпен есептеледі. Минуттағы сөз саны бағаланбайды.",
+    ),
+    "limits.pulse": (
+        "No pulse data. It does not affect your assessment.",
+        "Данных о пульсе нет. На оценку это не влияет.",
+        "没有脉搏数据，不影响评估。",
+        "No hay datos de pulso. No afecta a la evaluación.",
+        "Тамыр соғысы туралы дерек жоқ. Бұл бағалауға әсер етпейді.",
+    ),
+}
+COPY = {
+    lang: {key: messages[index] for key, messages in _MESSAGES.items()}
+    for index, lang in enumerate(("en", "ru", "zh", "es", "kk"))
+}

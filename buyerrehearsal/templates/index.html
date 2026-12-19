@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>{{ app_name }} · {{ tagline }}</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/mira.css">
+<link rel="stylesheet" href="/static/dialogue.css">
+<link rel="icon" href="/static/logo.svg">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <button class="brand" data-go="home" aria-label="{{ app_name }}"><img src="/static/logo.svg" alt=""><span>{{ app_name }}</span></button>
+    <nav id="nav" aria-label="Main"></nav>
+    <div class="account" id="account"></div>
+  </div>
+</header>
+<main class="wrap" id="app"><p class="loading">{{ tagline }}</p></main>
+<div id="assistant-bubble" role="status" aria-live="polite" hidden></div>
+<dialog id="dialog"></dialog>
+<div role="status" id="toast" aria-live="polite"></div>
+{{ initial|json_script:"initial-data" }}
+<script src="/static/icons.js"></script>
+<script type="module" src="/static/app.js"></script>
+<noscript><p class="wrap">JavaScript is required for the rehearsal. The text route needs it too.</p></noscript>
+</body>
+</html>

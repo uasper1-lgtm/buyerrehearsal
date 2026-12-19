@@ -1,0 +1,744 @@
+{
+  "meta": {
+    "language": "en"
+  },
+  "engine": {
+    "buyer_clarify": "Fair question. {reveal}",
+    "buyer_pushback": "That still sounds like a pitch. {pushback}",
+    "buyer_deeper": "That is concrete. {reveal}",
+    "buyer_promise": "You are promising more than I asked for. {probe}",
+    "buyer_segue": "{objection}",
+    "react_question": "Good question. {reveal}",
+    "react_specific": "I can follow that. {objection}",
+    "react_vague": "I still cannot picture it for us. {objection}",
+    "react_promise": "I cannot treat that as a commitment. {objection}",
+    "closing": "So what exactly are you asking from me?",
+    "accept": "Alright. Send it to me and copy {person}.",
+    "conditional": "I can agree to a short review, but bring one concrete example.",
+    "decline": "I do not see a reason to continue yet.",
+    "no_commit": "Then we have nothing concrete.",
+    "strength.question": "You opened with a question instead of a pitch.",
+    "strength.specific": "You used a concrete detail people can check.",
+    "strength.next": "You named a next step and who owns it.",
+    "strength.short": "You kept the reply short enough to follow.",
+    "improve.vague": "The reply stayed abstract.",
+    "improve.promise": "You added a commitment the buyer did not ask for.",
+    "improve.next": "The next step had no owner or date.",
+    "improve.clarify": "You answered before checking what mattered.",
+    "improve.length": "The reply was too long for a live conversation.",
+    "why.vague": "Without a concrete detail the buyer cannot judge fit or risk.",
+    "why.promise": "Unverified commitments create a promise you may have to break.",
+    "why.next": "A vague next step lets the conversation end without a decision.",
+    "why.clarify": "One clarifying question often reveals the real decision criterion.",
+    "why.length": "Long turns hide the main point and invite interruptions.",
+    "exercise.clarify": "Retry the same objection: ask one question before you make your point.",
+    "exercise.example": "Retry: keep the same claim and add one checkable example in a single sentence.",
+    "exercise.next": "Retry: propose an action, an owner and a date in one line.",
+    "exercise.short": "Retry: make the same point in 35 words and stop.",
+    "outcome.accepted": "The buyer agreed to a concrete next step.",
+    "outcome.proposed": "You proposed a next step, but the buyer did not commit.",
+    "outcome.declined": "The buyer did not agree to continue.",
+    "summary.accepted": "The conversation ended with a specific action, owner and date.",
+    "summary.proposed": "The conversation ended with a proposal, not an agreement.",
+    "summary.declined": "The conversation did not produce a reason to continue.",
+    "coach.fallback": "Ask one question about the buyer's decision criteria before you answer.",
+    "strength.pause": "You used a pause to separate the idea from the request.",
+    "strength.question_live": "You asked the audience a real question.",
+    "improve.pace": "The pace climbed above a comfortable range.",
+    "improve.filler": "A filler phrase took the place of a pause.",
+    "improve.framing": "Your face left the frame for part of the answer.",
+    "improve.hands": "Your hands stayed outside the frame.",
+    "improve.no_example": "No concrete example appeared in the answer.",
+    "exercise.pause": "Repeat the last sentence and hold one full second before the request.",
+    "exercise.pace": "Repeat the same content slower and mark one pause before the key number.",
+    "exercise.filler": "Replace the filler with a one-second pause.",
+    "exercise.framing": "Set the camera at eye level and keep your whole face in frame.",
+    "exercise.hands": "Bring both hands into frame for one comparison.",
+    "why.pace": "Listeners need pauses to separate claims from evidence.",
+    "why.filler": "A pause sounds more deliberate than a filler.",
+    "why.framing": "If the face is not visible, the visual channel cannot be assessed.",
+    "why.hands": "Hands outside the frame make a gesture impossible to evaluate.",
+    "why.example": "A claim without an example is harder to believe and remember.",
+    "summary.practice": "The rep is complete. Use the debrief to choose one next constraint.",
+    "summary.partial": "Only part of the signals were available, so the debrief uses what was measured.",
+    "summary.text_only": "Text-only analysis: voice and camera were not measured.",
+    "summary.live": "The live meeting is complete. Confirm the outcome and choose one exercise.",
+    "limits.video": "Camera data is unavailable, so framing and gestures are not scored.",
+    "limits.voice": "Voice data is unavailable, so pace and pauses are not scored.",
+    "limits.pulse": "No real pulse sensor export was accepted. Pulse is not part of the skill score.",
+    "limits.text": "Text is unavailable, so wording and structure are not scored.",
+    "exercise.vague": "Retry: add one concrete detail and one clearer next step.",
+    "exercise.length": "Retry: say the same thing in one shorter sentence and stop.",
+    "exercise.promise": "Retry: replace the guarantee with what you can verify today.",
+    "exercise.no_example": "Retry: add one example that the buyer can check.",
+    "summary.voice_only": "Only voice metrics were measured. No transcript was available.",
+    "summary.video_only": "Only camera metrics were measured. No transcript or voice was available.",
+    "summary.silent": "No transcript, voice, or camera signal was available for this attempt.",
+    "summary.no_transcript": "No transcript was available. The debrief uses voice and camera signals only."
+  },
+  "scenarios": {
+    "pitch_60": {
+      "title": "The 60-second investor pitch",
+      "role": "Founder",
+      "context": "You have one minute with an investor who has heard twenty pitches today. She will interrupt with revenue, market and moat questions.",
+      "goal": "Earn a second meeting. Not a cheque today.",
+      "constraints": [
+        "Do not invent market size or growth numbers.",
+        "Keep the first answer under 60 seconds."
+      ],
+      "facts": [
+        "40 paying teams and $18k monthly recurring revenue.",
+        "Churn is 2% per month across the last two quarters.",
+        "Three logistics pilots renewed without a discount."
+      ],
+      "questions": [
+        "What is your revenue run rate?",
+        "Why will a larger platform not copy this?",
+        "What did the renewals actually measure?"
+      ],
+      "buyer": "Investor",
+      "opening": "You have one minute. What are you building and why now?",
+      "reveal": "We are replacing spreadsheet-based supplier onboarding. Three logistics teams renewed after cutting onboarding time by half.",
+      "pushback": "That is the category description, not your edge. What do customers do differently after switching?",
+      "probe": "You are selling faster onboarding. What stops a bigger platform from bundling that next quarter?",
+      "objection": "Your traction sounds small. Why should I spend a partner meeting on this instead of a team with ten times the revenue?",
+      "accept": "Send the metrics you just described and book thirty minutes with my associate.",
+      "conditional": "I will take one follow-up if you bring two renewal customers and their before-and-after numbers.",
+      "decline": "This is too early for us. Come back when retention is proven at a larger cohort.",
+      "model": [
+        "Our edge is supplier onboarding for logistics teams.",
+        "Three customers renewed after cutting onboarding time by half.",
+        "For example, one team removed two manual handoffs.",
+        "Could we compare your portfolio against this use case next week?"
+      ],
+      "concerns": [
+        "She doubts the size of the opportunity.",
+        "She does not believe the traction is differentiated.",
+        "She needs a reason to act now."
+      ],
+      "concern_ok": 1,
+      "clarifiers": [
+        "Which part of the traction would make this worth a partner meeting for you?",
+        "Would you like a demo of the onboarding flow?",
+        "Why do you think the market is small?"
+      ],
+      "clarifier_ok": 0,
+      "hedges": [
+        "We may be able to share a cohort breakdown under NDA.",
+        "We guarantee we will reach $1M next quarter.",
+        "Every logistics company needs this."
+      ],
+      "hedge_ok": 0,
+      "focus": "structure",
+      "difficulty": 1
+    },
+    "procurement_discount": {
+      "title": "The discount demand",
+      "role": "Account executive",
+      "context": "A procurement lead demands 20% off but will not explain the decision criteria or the budget.",
+      "goal": "Protect the approved price and uncover the real decision criterion.",
+      "constraints": [
+        "You may offer 12% only with annual prepayment.",
+        "Do not imply a discount you cannot approve."
+      ],
+      "facts": [
+        "List price is $24k per year.",
+        "Implementation takes ten working days.",
+        "Volume pricing starts at 50 seats; this account has 18."
+      ],
+      "questions": [
+        "Can you match the competitor's price?",
+        "What happens if we sign before the end of the quarter?",
+        "Why is implementation not free?"
+      ],
+      "buyer": "Procurement lead",
+      "opening": "Your price is above the other bid. Give us 20% off or we stop here.",
+      "reveal": "The board cares less about the sticker price than about switching risk. If implementation slips, that is my problem.",
+      "pushback": "Everyone says they are different. Tell me what is in the price that the other bid leaves out.",
+      "probe": "You want to hold price. What exactly are you willing to put in writing about implementation?",
+      "objection": "I still do not know what your price includes. Why should I recommend you without a discount?",
+      "accept": "Send the written scope and the 12% annual option. I will take it to the board.",
+      "conditional": "I can support a 12% annual option if you add a written implementation milestone.",
+      "decline": "Without a discount I cannot take this forward.",
+      "model": [
+        "The price includes implementation and a named success manager.",
+        "Implementation takes ten working days with two checkpoints.",
+        "For example, the first checkpoint is data import sign-off.",
+        "Could we confirm which risk the board cares about most?"
+      ],
+      "concerns": [
+        "The other bid is cheaper on the sticker price.",
+        "The buyer is hiding the real decision criteria.",
+        "The buyer wants a concession before committing."
+      ],
+      "concern_ok": 1,
+      "clarifiers": [
+        "What would the board need to see to treat switching risk as covered?",
+        "Can you share the other bid?",
+        "Would a free trial solve this?"
+      ],
+      "clarifier_ok": 0,
+      "hedges": [
+        "We may be able to offer 12% with annual prepayment.",
+        "We can offer any discount you need.",
+        "We guarantee implementation will never slip."
+      ],
+      "hedge_ok": 0,
+      "focus": "negotiation",
+      "difficulty": 2
+    },
+    "incumbent_switch": {
+      "title": "The loyal incumbent",
+      "role": "Account executive",
+      "context": "The COO has used the same vendor for three years. A respected operations director opposes the switch.",
+      "goal": "Find the hidden cost of staying and agree on a low-risk next step.",
+      "constraints": [
+        "Do not claim a zero-downtime migration.",
+        "Do not attack the internal opponent personally."
+      ],
+      "facts": [
+        "A migration tool moves historical records.",
+        "A six-week parallel run is included.",
+        "Two reference customers ran parallel for eight weeks.",
+        "The last customer found 0.4% mismatches in week one."
+      ],
+      "questions": [
+        "What happens to three years of records?",
+        "Who will run both systems during the transition?",
+        "Why did the last two customers extend the parallel run?"
+      ],
+      "buyer": "Chief operating officer",
+      "opening": "We already have a vendor that works. Why would I put my team through a switch?",
+      "reveal": "My real worry is the two weeks when both systems run and nobody knows which record is right.",
+      "pushback": "That is a feature list. Tell me how the switch affects my team week by week.",
+      "probe": "You say migration is included. What exactly do you do if the record counts do not match?",
+      "objection": "My operations director says this will create a second source of truth. Why is she wrong?",
+      "accept": "Set up a call with her and bring the parallel-run plan.",
+      "conditional": "I will review a written rollout plan, but I will not promise a switch this quarter.",
+      "decline": "The risk is higher than the benefit. We stay as we are.",
+      "model": [
+        "The migration includes a six-week parallel run.",
+        "We assign one engineer to reconcile records daily.",
+        "For example, the last customer found 0.4% mismatches in week one.",
+        "Could we review the rollout with your operations director?"
+      ],
+      "concerns": [
+        "The COO fears operational disruption.",
+        "The COO wants to avoid an internal conflict.",
+        "The COO has not seen the cost of staying."
+      ],
+      "concern_ok": 0,
+      "clarifiers": [
+        "Which part of the switch would create the most risk for your team?",
+        "Would you like a reference call?",
+        "Why does your director oppose it?"
+      ],
+      "clarifier_ok": 0,
+      "hedges": [
+        "We may be able to run both systems in parallel for six weeks.",
+        "We guarantee there will be no disruption.",
+        "Your director will change her mind."
+      ],
+      "hedge_ok": 0,
+      "focus": "negotiation",
+      "difficulty": 3
+    },
+    "budget_defense": {
+      "title": "Defend the budget",
+      "role": "Operations lead",
+      "context": "The CFO interrupts every few sentences, challenges the business case and asks why not hire another analyst.",
+      "goal": "Keep the project alive with a smaller, evidence-based decision.",
+      "constraints": [
+        "Do not promise headcount reductions.",
+        "Use only the approved pilot numbers."
+      ],
+      "facts": [
+        "The pilot saved 1,200 analyst hours per year.",
+        "The programme costs $60k in year one.",
+        "Payback was seven months in the pilot."
+      ],
+      "questions": [
+        "Why not hire one more analyst for less?",
+        "What happens if the savings do not repeat?",
+        "Which team owns the number?"
+      ],
+      "buyer": "Chief financial officer",
+      "opening": "I have five minutes. Why is this better than hiring another analyst?",
+      "reveal": "The pilot saved 1,200 hours, but the team that owns those hours is already at capacity. Hiring takes four months.",
+      "pushback": "That is a cost story. I need to know what changes in the P&L and who is accountable.",
+      "probe": "You are quoting savings. Who signed off on the baseline?",
+      "objection": "I can cut the budget and still hit the target. Why should this survive the cut?",
+      "accept": "Bring the baseline owner and a smaller scope to the next review.",
+      "conditional": "I will fund a two-team extension only if the baseline owner confirms the hours.",
+      "decline": "The case is not strong enough. Remove it from the plan.",
+      "model": [
+        "The pilot saved 1,200 analyst hours per year.",
+        "The baseline was signed by the shared services lead.",
+        "For example, one team closed its backlog two weeks earlier.",
+        "Could we review a smaller extension with the baseline owner?"
+      ],
+      "concerns": [
+        "The CFO doubts the savings are real.",
+        "The CFO is testing whether the owner will defend the number.",
+        "The CFO wants a smaller commitment."
+      ],
+      "concern_ok": 0,
+      "clarifiers": [
+        "Which part of the baseline would you want the owner to verify?",
+        "Should we cancel the project?",
+        "Why do you not trust the pilot?"
+      ],
+      "clarifier_ok": 0,
+      "hedges": [
+        "We may be able to extend the pilot to two teams first.",
+        "We guarantee the same savings across every team.",
+        "We will replace two analysts."
+      ],
+      "hedge_ok": 0,
+      "focus": "structure",
+      "difficulty": 3
+    },
+    "tech_skeptic_demo": {
+      "title": "The sceptical engineer",
+      "role": "Solutions engineer",
+      "context": "A staff engineer has seen too many demos. He cares about security, data location and what breaks at scale.",
+      "goal": "Earn a technical evaluation, not applause.",
+      "constraints": [
+        "Do not promise custom integrations.",
+        "Do not answer questions outside the published security docs."
+      ],
+      "facts": [
+        "SOC 2 Type II report is available.",
+        "EU data can stay in the EU region.",
+        "The API has REST endpoints and signed webhooks.",
+        "Failed webhooks retry with backoff for 24 hours."
+      ],
+      "questions": [
+        "Where is data stored and who can access it?",
+        "What happens when a webhook fails?",
+        "Can you support our custom SSO?"
+      ],
+      "buyer": "Staff engineer",
+      "opening": "Skip the slides. Where does our data live and what can your support team see?",
+      "reveal": "Our last vendor had a regional outage and no status page. I need to know what you expose and what you do not.",
+      "pushback": "That is marketing language. Point me to the document and the failure mode.",
+      "probe": "You said signed webhooks. What happens when we are down for an hour?",
+      "objection": "I still do not know whether your API can survive our volume. Why should I spend a week on evaluation?",
+      "accept": "Send the security packet and a sandbox key. I will run the webhook test.",
+      "conditional": "I will evaluate the API if you show me the retry behaviour in the sandbox.",
+      "decline": "This is not ready for our environment.",
+      "model": [
+        "Data can stay in the EU region.",
+        "The API uses REST and signed webhooks.",
+        "For example, failed webhooks retry with backoff for 24 hours.",
+        "Could we test the failure path together in a sandbox?"
+      ],
+      "concerns": [
+        "The engineer doubts data control and access.",
+        "The engineer expects hidden operational failure.",
+        "The engineer wants a reason to invest evaluation time."
+      ],
+      "concern_ok": 0,
+      "clarifiers": [
+        "Which failure path would you test first in a sandbox?",
+        "Do you want a discount?",
+        "Why are you sceptical?"
+      ],
+      "clarifier_ok": 0,
+      "hedges": [
+        "We may be able to show the retry log in the sandbox.",
+        "We support every SSO provider.",
+        "Our API never fails."
+      ],
+      "hedge_ok": 0,
+      "focus": "negotiation",
+      "difficulty": 2
+    },
+    "team_pitch": {
+      "title": "Pitch the idea to your team",
+      "role": "Project lead",
+      "context": "You present a new product idea to a capable team that has lived through two failed launches.",
+      "goal": "Get a real commitment to a two-week discovery sprint.",
+      "constraints": [
+        "Do not hide the dependency on a vendor API.",
+        "Do not promise a launch date."
+      ],
+      "facts": [
+        "Two engineers are available for discovery.",
+        "The vendor API has a sandbox but no SLA.",
+        "A previous launch failed because discovery was skipped."
+      ],
+      "questions": [
+        "What exactly are we building in two weeks?",
+        "What if the vendor API changes?",
+        "Who decides whether we continue?"
+      ],
+      "buyer": "Engineering team",
+      "opening": "We have heard big plans before. What is different this time?",
+      "reveal": "Last time we skipped discovery and built the wrong thing. I want two weeks to test the riskiest assumption.",
+      "pushback": "That is still a plan. What will we have at the end of the two weeks?",
+      "probe": "You are depending on a vendor API. What happens if it changes under us?",
+      "objection": "Why should we start now instead of waiting for the roadmap review?",
+      "accept": "Okay. Book the discovery sprint and define the decision gate.",
+      "conditional": "We will join if the sprint has a written stop condition.",
+      "decline": "This is not a priority. We keep it on the list.",
+      "model": [
+        "The sprint tests one assumption: whether teams will use the workflow.",
+        "We will have a working prototype and five interviews.",
+        "For example, the previous launch failed before any interview.",
+        "Could we agree on the stop condition before we start?"
+      ],
+      "concerns": [
+        "The team fears repeating a failed launch.",
+        "The team needs a clear decision gate.",
+        "The team doubts the vendor dependency."
+      ],
+      "concern_ok": 0,
+      "clarifiers": [
+        "What would make this sprint worth your time?",
+        "Will you approve it now?",
+        "Why did the last launch fail?"
+      ],
+      "clarifier_ok": 0,
+      "hedges": [
+        "We may be able to replace the vendor API if the sandbox fails.",
+        "We guarantee a launch in six weeks.",
+        "The API will never change."
+      ],
+      "hedge_ok": 0,
+      "focus": "structure",
+      "difficulty": 2
+    },
+    "scope_timeline": {
+      "title": "Scope and deadlines",
+      "role": "Delivery lead",
+      "context": "A client wants a fixed launch date before discovery. Your team cannot confirm the date without data access.",
+      "goal": "Agree on a discovery checkpoint and protect the team from an unconfirmed promise.",
+      "constraints": [
+        "Do not confirm a launch date.",
+        "Do not blame the client's data team."
+      ],
+      "facts": [
+        "Discovery takes one week.",
+        "Build takes six weeks after data access.",
+        "The client's data export is two weeks late."
+      ],
+      "questions": [
+        "Can you guarantee the date?",
+        "Why does data access matter?",
+        "What if we add the mobile app?"
+      ],
+      "buyer": "Client programme manager",
+      "opening": "We need a fixed launch date. Can you commit to the first of next month?",
+      "reveal": "Our board reports against that date. If it slips, I need to explain why before it happens.",
+      "pushback": "That is process. I need a date I can put in the plan.",
+      "probe": "You are asking for a date without data access. What are you not telling me?",
+      "objection": "I cannot take an open-ended plan to my board. Why should we start without a date?",
+      "accept": "Let us book discovery and review the date after data access.",
+      "conditional": "I will accept a checkpoint date if you show the dependency list.",
+      "decline": "We will wait until you can commit.",
+      "model": [
+        "We can commit to a discovery checkpoint, not a launch date.",
+        "The build starts after data access and takes six weeks.",
+        "For example, the export is currently two weeks late.",
+        "Could we review the date together after the first data sample?"
+      ],
+      "concerns": [
+        "The client needs certainty for the board.",
+        "The client is hiding a data-access dependency.",
+        "The client wants a commitment before scope is clear."
+      ],
+      "concern_ok": 1,
+      "clarifiers": [
+        "Which dependency would make the date impossible?",
+        "Can you give us the date today?",
+        "Why is the data late?"
+      ],
+      "clarifier_ok": 0,
+      "hedges": [
+        "We may be able to launch six weeks after data access.",
+        "We guarantee the first of next month.",
+        "The data will arrive on time."
+      ],
+      "hedge_ok": 0,
+      "focus": "negotiation",
+      "difficulty": 3
+    },
+    "salary_partnership": {
+      "title": "Negotiate the terms",
+      "role": "Senior specialist",
+      "context": "You are negotiating a raise or a partnership agreement with a manager who says budgets are frozen.",
+      "goal": "Agree on a review path with a measurable criterion, without an ultimatum.",
+      "constraints": [
+        "Do not threaten to leave.",
+        "Do not invent a competing offer."
+      ],
+      "facts": [
+        "Your scope grew by two accounts this year.",
+        "The market range is 12–18% above your current base.",
+        "A six-month review is possible outside the annual cycle.",
+        "The two accounts added $400k in pipeline."
+      ],
+      "questions": [
+        "What evidence do you have for the market range?",
+        "Why should we make an exception?",
+        "What happens if the review does not lead to a change?"
+      ],
+      "buyer": "Manager",
+      "opening": "Budgets are frozen. I cannot change your compensation this cycle.",
+      "reveal": "I can argue for an exception if the case is tied to scope and a measurable outcome, not to market data alone.",
+      "pushback": "That is a general request. What changed in your scope that I can defend upward?",
+      "probe": "You mentioned a market range. Where did it come from, and what role is comparable?",
+      "objection": "Why would I spend political capital on this now instead of the next cycle?",
+      "accept": "Write the scope change and the review criterion. I will take it to HR.",
+      "conditional": "I can support a six-month review if the criterion is measurable and owned by both of us.",
+      "decline": "This is not the right moment. We revisit next year.",
+      "model": [
+        "I took on two accounts and the renewal forecast.",
+        "The market range for this scope is 12–18% higher.",
+        "For example, the two accounts added $400k in pipeline.",
+        "Could we agree on a six-month review with one measurable criterion?"
+      ],
+      "concerns": [
+        "The manager needs an upward-defensible case.",
+        "The manager wants to avoid a precedent.",
+        "The manager doubts the market comparison."
+      ],
+      "concern_ok": 0,
+      "clarifiers": [
+        "Which outcome would make this defensible to HR?",
+        "Will you approve the raise?",
+        "Why are budgets frozen?"
+      ],
+      "clarifier_ok": 0,
+      "hedges": [
+        "We may be able to agree on a six-month review.",
+        "I will leave if you say no.",
+        "I have a better offer already."
+      ],
+      "hedge_ok": 0,
+      "focus": "negotiation",
+      "difficulty": 3
+    },
+    "hostile_qa": {
+      "title": "The hostile question",
+      "role": "Presenter",
+      "context": "During a presentation, someone in the audience calls your product a toy and asks why anyone should trust it.",
+      "goal": "Stay composed, acknowledge the concern and offer one verifiable fact.",
+      "constraints": [
+        "Do not attack the questioner.",
+        "Do not overclaim or list every feature."
+      ],
+      "facts": [
+        "The product has run in production for 14 months.",
+        "Two regulated customers passed their security review.",
+        "The team publishes an incident history."
+      ],
+      "questions": [
+        "How many incidents have you had?",
+        "Who audits you?",
+        "Why should a serious company buy this?"
+      ],
+      "buyer": "Audience member",
+      "opening": "This sounds like a toy. Why should a serious company trust you with production data?",
+      "reveal": "I have seen tools fail in production. I care about incident history and who is accountable, not the demo.",
+      "pushback": "That is a defence, not evidence. What can I check?",
+      "probe": "You say regulated customers. Which review did they pass, and can you name the standard?",
+      "objection": "So you are telling me it is safe because two customers stayed. Why is that enough?",
+      "accept": "Send the incident history and the security summary. I will read them.",
+      "conditional": "I will take this seriously if you publish the incident history you mentioned.",
+      "decline": "I am not convinced. This is not for us.",
+      "model": [
+        "The product has run in production for 14 months.",
+        "Two regulated customers passed their security review.",
+        "For example, our incident history is public.",
+        "Would the security summary answer your concern?"
+      ],
+      "concerns": [
+        "The questioner doubts production reliability.",
+        "The questioner wants public evidence, not assurances.",
+        "The questioner is testing composure."
+      ],
+      "concern_ok": 1,
+      "clarifiers": [
+        "Which evidence would make the reliability claim checkable for you?",
+        "Why are you so hostile?",
+        "Do you want a demo?"
+      ],
+      "clarifier_ok": 0,
+      "hedges": [
+        "We may be able to share the incident history and the review scope.",
+        "We have never had an incident.",
+        "We are completely secure."
+      ],
+      "hedge_ok": 0,
+      "focus": "structure",
+      "difficulty": 2
+    },
+    "unclear_question": {
+      "title": "The question you do not understand",
+      "role": "Presenter",
+      "context": "An audience member asks a long, confused question that mixes two topics. You do not know the answer to one part.",
+      "goal": "Clarify the question, answer what you know and name the boundary honestly.",
+      "constraints": [
+        "Do not bluff.",
+        "Do not answer a different question than the one asked."
+      ],
+      "facts": [
+        "You know the current integration limits.",
+        "You do not know the roadmap date for the mobile client.",
+        "You can follow up with the product team."
+      ],
+      "questions": [
+        "Can you repeat the question?",
+        "What exactly do you mean by scale?",
+        "When will mobile ship?"
+      ],
+      "buyer": "Audience member",
+      "opening": "So does this work with our legacy system, and when will the mobile version fix the latency problem?",
+      "reveal": "I am asking two things: whether the legacy connector is real, and whether mobile will solve latency. I am not sure they are related.",
+      "pushback": "You answered the easy half. What about the part I actually care about?",
+      "probe": "You said you do not know the date. Is that a no, or do you just not want to say?",
+      "objection": "I still do not understand whether this solves our problem. Why should I stay interested?",
+      "accept": "Send the integration limits and the mobile roadmap question to the product team.",
+      "conditional": "I will follow up if you name the exact limit and the owner of the roadmap answer.",
+      "decline": "This is too vague to evaluate.",
+      "model": [
+        "Let me separate the two questions.",
+        "The legacy connector supports the current export format.",
+        "I do not know the mobile date; the product team owns it.",
+        "Could we confirm which of the two matters most for your decision?"
+      ],
+      "concerns": [
+        "The question mixes two separate issues.",
+        "The questioner wants an honest limit.",
+        "The questioner is testing whether you bluff."
+      ],
+      "concern_ok": 0,
+      "clarifiers": [
+        "Which of the two questions is blocking your decision?",
+        "Can you ask it again?",
+        "Why do you need mobile?"
+      ],
+      "clarifier_ok": 0,
+      "hedges": [
+        "I do not know the mobile date; I can ask the product team.",
+        "Mobile will ship next quarter for sure.",
+        "Our legacy connector solves everything."
+      ],
+      "hedge_ok": 0,
+      "focus": "structure",
+      "difficulty": 2
+    },
+    "next_step_close": {
+      "title": "Ask for the next step",
+      "role": "Account executive",
+      "context": "The buyer is interested but keeps saying “let us stay in touch”. You need a concrete next step without pressure.",
+      "goal": "Agree on an action, an owner and a date.",
+      "constraints": [
+        "Do not invent urgency.",
+        "Do not ask for a decision the buyer cannot make."
+      ],
+      "facts": [
+        "A 30-minute technical review is available.",
+        "The buyer's security lead must join.",
+        "The buyer is travelling next week."
+      ],
+      "questions": [
+        "What would you like to see next?",
+        "Can we book something?",
+        "Why is this not a priority?"
+      ],
+      "buyer": "Operations director",
+      "opening": "This is interesting. Let us stay in touch and revisit later.",
+      "reveal": "I am interested, but I will not chase this internally without a clear reason and a small first step.",
+      "pushback": "That is a polite close. What do you actually want me to do?",
+      "probe": "You are asking for a meeting. Who has to be in the room for it to matter?",
+      "objection": "I cannot commit to a rollout. Why should I commit to a review?",
+      "accept": "Book the technical review for Thursday and invite my security lead.",
+      "conditional": "I will join a 30-minute review if your security lead is there and we leave with a decision.",
+      "decline": "Let us leave it for now.",
+      "model": [
+        "I am asking for one 30-minute technical review.",
+        "Your security lead and our engineer should both join.",
+        "For example, Thursday morning is still open.",
+        "Could we book it now and leave with a go or no-go?"
+      ],
+      "concerns": [
+        "The buyer wants to avoid an open-ended sales process.",
+        "The buyer needs the right people in the room.",
+        "The buyer is not ready to decide."
+      ],
+      "concern_ok": 0,
+      "clarifiers": [
+        "Who needs to be in the review for it to be useful?",
+        "Can we book Friday?",
+        "Why are you avoiding a decision?"
+      ],
+      "clarifier_ok": 0,
+      "hedges": [
+        "We may be able to keep the review to 30 minutes.",
+        "This offer expires tomorrow.",
+        "You need to decide today."
+      ],
+      "hedge_ok": 0,
+      "focus": "negotiation",
+      "difficulty": 1
+    },
+    "discovery_renewal": {
+      "title": "The “we are fine” renewal",
+      "role": "Customer success lead",
+      "context": "A customer renews automatically but says everything is fine. Usage is flat and one team stopped logging in.",
+      "goal": "Uncover one hidden interest and agree on a small experiment.",
+      "constraints": [
+        "Do not pitch an upsell in the first answer.",
+        "Do not blame the team for low usage."
+      ],
+      "facts": [
+        "Usage is flat for three months.",
+        "One team stopped logging in after a reorganisation.",
+        "The customer's new CFO asks for cost justification."
+      ],
+      "questions": [
+        "Why is usage flat?",
+        "What happened after the reorganisation?",
+        "Can you justify the renewal?"
+      ],
+      "buyer": "Customer sponsor",
+      "opening": "We are fine. Just send the renewal paperwork.",
+      "reveal": "Actually, the new CFO is asking what value the team gets. I need a simple story I can repeat.",
+      "pushback": "That is your renewal process. I need something I can show internally.",
+      "probe": "You say usage is flat. What should I conclude from that?",
+      "objection": "Why should I spend time on an experiment if the renewal is already approved?",
+      "accept": "Run the experiment with the reorganized team and send me the result.",
+      "conditional": "I will support one experiment if you bring a measurable before-and-after.",
+      "decline": "We will renew as is. No experiment.",
+      "model": [
+        "Usage is flat and one team stopped logging in.",
+        "I want to test whether the new workflow fits that team.",
+        "For example, we can run a two-week pilot with five people.",
+        "Could we review the result together before the renewal closes?"
+      ],
+      "concerns": [
+        "The sponsor is hiding internal pressure.",
+        "The sponsor needs a simple value story.",
+        "The sponsor does not want extra work."
+      ],
+      "concern_ok": 0,
+      "clarifiers": [
+        "What value story would your CFO find credible?",
+        "Do you want a discount?",
+        "Why did the team stop logging in?"
+      ],
+      "clarifier_ok": 0,
+      "hedges": [
+        "We may be able to run a two-week experiment with five people.",
+        "We guarantee the CFO will approve.",
+        "The team will use it if we train them."
+      ],
+      "hedge_ok": 0,
+      "focus": "negotiation",
+      "difficulty": 2
+    }
+  }
+}

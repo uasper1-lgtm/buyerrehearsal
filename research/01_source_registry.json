@@ -1,0 +1,349 @@
+{
+  "registry_version": "1.0",
+  "generated_at": "2026-12-18",
+  "scope": "Dialogue corpora, competitive products and hackathon reference repos relevant to BuyerRehearsal (Merry Shipmas 2026, Fetch.ai main challenge + Nebius power-up).",
+  "rights_model": {
+    "analysis": "may we read the text and compute statistics / label it",
+    "train": "may we use the text as few-shot examples or fine-tuning data for a commercial product",
+    "redistribute": "may we ship the text, or a derivative, to end users",
+    "commercial": "does the licence permit use inside a paid product at all",
+    "rule": "Public readability is not permission. Unknown licence = all four false. Anonymisation does not change the licence."
+  },
+  "entries": [
+    {
+      "id": "casino",
+      "type": "corpus",
+      "name": "CaSiNo: A Corpus of Campsite Negotiation Dialogues",
+      "url": "https://github.com/kushalchawla/CaSiNo",
+      "paper": "https://aclanthology.org/2021.naacl-main.254/",
+      "license": { "spdx": "CC-BY-4.0", "evidence": "https://raw.githubusercontent.com/kushalchawla/CaSiNo/main/LICENSE", "verified_at": "2026-12-18", "method": "LICENSE file downloaded and read; GitHub API reports CC-BY-4.0" },
+      "access": "public",
+      "count": { "value": 1030, "unit": "dialogues", "verified_by": "len(casino.json) == 1030 on 2026-12-18", "avg_turns": 13.88, "annotated": 396 },
+      "rights": { "analysis": true, "train": true, "redistribute": true, "commercial": true },
+      "restrictions": [
+        "Attribution to the CaSiNo authors required (CC BY 4.0).",
+        "Every dialogue carries demographics (age, gender, ethnicity, education) and personality scores; these fields must be dropped before any use.",
+        "Domain is consumer campsite allocation, not B2B. Objection taxonomy is absent; a price/quantity proxy must be documented."
+      ],
+      "decision": "include",
+      "fit": "mechanics of bargaining and strategy annotation; not evidence for the target segment"
+    },
+    {
+      "id": "craigslist_bargains",
+      "type": "corpus",
+      "name": "CraigslistBargains (He et al. 2018)",
+      "url": "https://huggingface.co/datasets/stanfordnlp/craigslist_bargains",
+      "paper": "https://arxiv.org/abs/1808.09637",
+      "license": { "spdx": "UNKNOWN", "evidence": "https://huggingface.co/datasets/stanfordnlp/craigslist_bargains (card: license unknown; repo stanfordnlp/cocoa has no LICENSE file at master)", "verified_at": "2026-12-18", "method": "HF dataset card + HTTP 404 on raw LICENSE" },
+      "access": "public",
+      "count": { "value": 6682, "unit": "dialogues", "verified_by": "HF dataset_infos: train 5247 + validation 597 + test 838" },
+      "rights": { "analysis": false, "train": false, "redistribute": false, "commercial": false },
+      "restrictions": [
+        "Collected from Craigslist postings via AMT; posting text and images are third-party content.",
+        "No licence text found, so nothing may be used until the authors clarify.",
+        "Listing images and item descriptions are the riskiest part."
+      ],
+      "decision": "link-only",
+      "fit": "human-human English bargaining, closest public analogue to price/terms talk; unusable until licensed"
+    },
+    {
+      "id": "dond",
+      "type": "corpus",
+      "name": "Deal or No Deal? End-to-End Learning for Negotiation Dialogues",
+      "url": "https://github.com/facebookresearch/end-to-end-negotiator",
+      "paper": "https://arxiv.org/abs/1706.05125",
+      "license": { "spdx": "CC-BY-NC-4.0", "evidence": "https://github.com/facebookresearch/end-to-end-negotiator (README: 'This project is licenced under CC-by-NC')", "verified_at": "2026-12-18", "method": "README licence section read; LICENSE blob not fetchable at main/master via raw URL, so the README statement is the controlling evidence" },
+      "access": "public",
+      "count": { "value": 12234, "unit": "dialogue perspectives (6117 pairs) in data/negotiate/data.txt", "verified_by": "line count of data.txt; paper claims 5808 dialogues, a discrepancy of ~309 that is unresolved" },
+      "rights": { "analysis": true, "train": false, "redistribute": false, "commercial": false },
+      "restrictions": [
+        "NonCommercial: cannot be used to train or evaluate a product that is sold, including an internal commercial pilot.",
+        "Highly templated language ('i would like 4 hats and you can have the rest'); low stylistic value even where it is legal.",
+        "The 5808 vs 6117 count discrepancy is unresolved in the repo."
+      ],
+      "decision": "exclude",
+      "fit": "negative reference for data quality and a concrete NonCommercial trap to cite in the spec"
+    },
+    {
+      "id": "negochat",
+      "type": "corpus",
+      "name": "Negochat Corpus of Human-agent Negotiation Dialogues (LREC 2016)",
+      "url": "https://github.com/vaskonov/negochat_corpus",
+      "paper": "https://aclanthology.org/L16-1501/",
+      "license": { "spdx": "Apache-2.0", "evidence": "https://raw.githubusercontent.com/vaskonov/negochat_corpus/master/LICENSE", "verified_at": "2026-12-18", "method": "LICENSE file downloaded (Apache 2.0); GitHub API reports Apache-2.0" },
+      "access": "public",
+      "count": { "value": 105, "unit": "dialogues", "verified_by": "repository README: '105 dialogues in the job candidate negotiation domain'" },
+      "rights": { "analysis": true, "train": true, "redistribute": true, "commercial": true },
+      "restrictions": [
+        "Tiny (105 dialogues) and Wizard-of-Oz: a human 'wizard' normalised utterances, so the text is cleaner than real speech.",
+        "Candidate/employer salary negotiation maps to the freelancer segment, not to B2B first calls.",
+        "NOTICE-style attribution and change indication are polite practice under Apache 2.0."
+      ],
+      "decision": "include",
+      "fit": "only commercially usable corpus with a salary/terms negotiation frame"
+    },
+    {
+      "id": "language_of_bargaining",
+      "type": "corpus",
+      "name": "ChicagoHAI language-of-bargaining",
+      "url": "https://huggingface.co/datasets/ChicagoHAI/language-of-bargaining",
+      "license": { "spdx": "CC-BY-NC-SA-4.0", "evidence": "https://huggingface.co/datasets/ChicagoHAI/language-of-bargaining (card licence tag)", "verified_at": "2026-12-18", "method": "HF API cardData.license" },
+      "access": "public",
+      "count": { "value": null, "unit": "not counted", "verified_by": "single negotiations-data.zip; no count in card" },
+      "rights": { "analysis": true, "train": false, "redistribute": false, "commercial": false },
+      "restrictions": ["NonCommercial + ShareAlike: ShareAlike would force the derived corpus, and anything built on it, to carry the same licence.", "Derived from CraigslistBargains, which itself has no licence - a second reason not to touch it."],
+      "decision": "exclude",
+      "fit": "licence stacking risk"
+    },
+    {
+      "id": "gong_call_playbook",
+      "type": "corpus",
+      "name": "Gong Call Playbook dataset (B2B sales, 5 classification tasks)",
+      "url": "https://huggingface.co/datasets/gong-io-research/call-playbook",
+      "paper": "https://arxiv.org/abs/2606.15641",
+      "license": { "spdx": "OTHER", "evidence": "https://huggingface.co/datasets/gong-io-research/call-playbook (card: licence 'other', gated)", "verified_at": "2026-12-18", "method": "HF API: gated=true, tags licence:other; terms not readable without accepting the gate" },
+      "access": "gated",
+      "count": { "value": null, "unit": "1K-10K annotated samples (card size class), not dialogues", "verified_by": "card size_categories 1K<n<10K" },
+      "rights": { "analysis": false, "train": false, "redistribute": false, "commercial": false },
+      "restrictions": [
+        "Anonymised samples drawn from real enterprise calls: consent chain is not visible to us.",
+        "Gated with custom terms that we have not read; nothing may be assumed.",
+        "Samples are classification rows, not full dialogues, so they could not train a coach even if licensed."
+      ],
+      "decision": "exclude-until-terms-read",
+      "fit": "the only verified-real B2B sales text we found; would need the authors' written terms before any use"
+    },
+    {
+      "id": "salesworlds",
+      "type": "corpus",
+      "name": "SalesWorlds (Endgame Labs) - synthetic B2B sales world",
+      "url": "https://huggingface.co/datasets/EndgameLabs/SalesWorlds",
+      "license": { "spdx": "CC-BY-4.0", "evidence": "https://huggingface.co/datasets/EndgameLabs/SalesWorlds (card)", "verified_at": "2026-12-18", "method": "HF API: gated=true, licence cc-by-4.0, card says 'fully synthetic'" },
+      "access": "gated",
+      "count": { "value": null, "unit": "one fictional company-year of CRM/calls/email; call transcripts with per-turn timestamps", "verified_by": "dataset card" },
+      "rights": { "analysis": true, "train": true, "redistribute": true, "commercial": true },
+      "restrictions": ["Synthetic: usable as a schema/realism reference and as licensed B2B-shaped text, but never as evidence about real buyers.", "Gate must be accepted before download."],
+      "decision": "include-after-gate",
+      "fit": "best licensed source of B2B-shaped call structure; not evidence"
+    },
+    {
+      "id": "salesbot2",
+      "type": "corpus",
+      "name": "miulab/SalesBot2.0",
+      "url": "https://huggingface.co/datasets/miulab/SalesBot2.0",
+      "license": { "spdx": "UNKNOWN", "evidence": "https://huggingface.co/datasets/miulab/SalesBot2.0 (no licence tag)", "verified_at": "2026-12-18", "method": "HF API: tags contain no licence" },
+      "access": "public",
+      "count": { "value": null, "unit": "1K-10K rows", "verified_by": "card size class" },
+      "rights": { "analysis": false, "train": false, "redistribute": false, "commercial": false },
+      "restrictions": ["No licence text at all."],
+      "decision": "exclude",
+      "fit": "unknown provenance"
+    },
+    {
+      "id": "hf_sales_conversations_scrapes",
+      "type": "corpus",
+      "name": "Various HF 'sales-conversations' uploads (goendalf666, ibarbelo sample, spar-ai, DeepMostInnovations)",
+      "url": "https://huggingface.co/datasets?search=sales-conversations",
+      "license": { "spdx": "UNKNOWN", "evidence": "HF search on 2026-12-18: these dataset cards carry no licence tag", "verified_at": "2026-12-18", "method": "HF API listing" },
+      "access": "public",
+      "count": { "value": null, "unit": "unknown", "verified_by": "n/a" },
+      "rights": { "analysis": false, "train": false, "redistribute": false, "commercial": false },
+      "restrictions": ["Appear to be scraped or model-generated with no provenance; several are instruction-tuning forks of the same unknown source.", "One is explicitly described as synthetic and still unlicensed."],
+      "decision": "exclude",
+      "fit": "provenance laundering risk"
+    },
+    {
+      "id": "anthropic_persuasion",
+      "type": "corpus",
+      "name": "Anthropic/persuasion",
+      "url": "https://huggingface.co/datasets/Anthropic/persuasion",
+      "license": { "spdx": "CC-BY-NC-SA-4.0", "evidence": "https://huggingface.co/datasets/Anthropic/persuasion (card licence tag)", "verified_at": "2026-12-18", "method": "HF API listing" },
+      "access": "public",
+      "count": { "value": null, "unit": "not counted", "verified_by": "n/a" },
+      "rights": { "analysis": true, "train": false, "redistribute": false, "commercial": false },
+      "restrictions": ["NonCommercial + ShareAlike.", "Debate/persuasion essays, not sales dialogue."],
+      "decision": "exclude",
+      "fit": "wrong shape and wrong licence"
+    },
+    {
+      "id": "fetchai_examples",
+      "type": "reference-code",
+      "name": "fetchai/innovation-lab-examples (official uAgents / ASI:One examples)",
+      "url": "https://github.com/fetchai/innovation-lab-examples",
+      "license": { "spdx": "MIT", "evidence": "https://api.github.com/repos/fetchai/innovation-lab-examples", "verified_at": "2026-12-18", "method": "GitHub API licence object" },
+      "access": "public",
+      "count": { "value": 1662, "unit": "stars", "verified_by": "GitHub API" },
+      "rights": { "analysis": true, "train": false, "redistribute": true, "commercial": true },
+      "restrictions": ["Code licence only; it says nothing about any dataset an example might reference."],
+      "decision": "include",
+      "fit": "the supported path for ACP + mailbox agent + ASI:One handle"
+    },
+    {
+      "id": "competitor_hyperbound",
+      "type": "product",
+      "name": "Hyperbound",
+      "url": "https://www.hyperbound.ai/pricing",
+      "license": { "spdx": "N/A", "evidence": "https://www.hyperbound.ai/pricing", "verified_at": "2026-12-18", "method": "official pricing page" },
+      "observed": {
+        "free_tier": "45 prebuilt AI roleplays + example scorecards",
+        "paid": "Practice and Perform are enterprise, per-seat, quote-only",
+        "claims": "AI roleplays, buyer-bot builder, scorecards, real-call scoring in Perform",
+        "language_layer": "none advertised"
+      },
+      "decision": "competitor-watch",
+      "note": "Sells to sales enablement, not to individuals; no English-as-second-language positioning."
+    },
+    {
+      "id": "competitor_second_nature",
+      "type": "product",
+      "name": "Second Nature",
+      "url": "https://secondnature.ai/",
+      "license": { "spdx": "N/A", "evidence": "https://secondnature.ai/", "verified_at": "2026-12-18", "method": "official site" },
+      "observed": {
+        "positioning": "enterprise certification and coaching; '300K+ users'",
+        "multilingual": "personas 'ready in any language'",
+        "language_layer": "none advertised as L2 coaching; scoring is methodology-based",
+        "pricing": "not published"
+      },
+      "decision": "competitor-watch",
+      "note": "The enterprise incumbent pattern: methodology scoring, not language coaching."
+    },
+    {
+      "id": "competitor_quantified",
+      "type": "product",
+      "name": "Quantified.ai",
+      "url": "https://www.quantified.ai/pricing",
+      "license": { "spdx": "N/A", "evidence": "https://www.quantified.ai/pricing", "verified_at": "2026-12-18", "method": "official pricing page" },
+      "observed": { "pricing": "scoped at signing, no public price", "claims": "unlimited practice, roleplay and coaching" },
+      "decision": "competitor-watch",
+      "note": "Quote-only enterprise; confirms the budget holder is the sales org."
+    },
+    {
+      "id": "competitor_yoodli",
+      "type": "product",
+      "name": "Yoodli",
+      "url": "https://yoodli.ai/pricing",
+      "license": { "spdx": "N/A", "evidence": "https://yoodli.ai/pricing", "verified_at": "2026-12-18", "method": "official pricing page + FAQ" },
+      "observed": {
+        "individual": "Pro $8/mo billed annually, Advanced $20/mo billed annually",
+        "limits": "Starter 5 lifetime sessions, Pro up to 10 roleplays/week, Advanced unlimited",
+        "teams": "per-seat, annual, quote-only",
+        "privacy": "Advanced/Business/Enterprise excluded from AI training by default; Starter/Pro may be used to improve the platform"
+      },
+      "decision": "competitor-watch",
+      "note": "The individual-priced floor for 'speech coach'. Its training-data policy is the exact clause our privacy copy must beat."
+    },
+    {
+      "id": "competitor_elsa",
+      "type": "product",
+      "name": "ELSA Speak / ELSA Business",
+      "url": "https://elsaspeak.com/en/enterprise/pricing",
+      "license": { "spdx": "N/A", "evidence": "https://elsaspeak.com/en/enterprise/pricing", "verified_at": "2026-12-18", "method": "official pricing page" },
+      "observed": {
+        "team": "$342 per user per year, 2-49 users, 14-day trial",
+        "enterprise": "50+ users, custom",
+        "features": "pronunciation/grammar/vocabulary coaching, 'Meeting Companion' analyses real meetings, workplace simulations on enterprise only"
+      },
+      "decision": "competitor-watch",
+      "note": "Language-training budget with a published per-seat price; a credible substitution path for a buyer who wants English, not negotiation."
+    },
+    {
+      "id": "competitor_speak",
+      "type": "product",
+      "name": "Speak for Business",
+      "url": "https://www.speak.com/business",
+      "license": { "spdx": "N/A", "evidence": "https://www.speak.com/business", "verified_at": "2026-12-18", "method": "official site (localised page served in FR)" },
+      "observed": { "positioning": "enterprise English training, '200+ brands', demo-only pricing", "language_layer": "general English, not sales-specific" },
+      "decision": "competitor-watch",
+      "note": "General-English incumbent for the L&D budget."
+    },
+    {
+      "id": "competitor_dojosales",
+      "type": "product",
+      "name": "DojoSales",
+      "url": "https://dojosales.com/",
+      "license": { "spdx": "N/A", "evidence": "https://dojosales.com/", "verified_at": "2026-12-18", "method": "official site + pricing section" },
+      "observed": {
+        "positioning": "AI sales call practice explicitly for non-native English speakers",
+        "pricing": "Free 15 minutes (3 x 5 min); Pro $39/mo launch price (list $79) for 150 min",
+        "feedback": "score + timestamp + your phrase + 'native version'",
+        "personas": "ICP-matched AI prospects (NYC VP, London CTO, German procurement)",
+        "claims": "75% feel anxiety in English (Kaiwa Research 2026); 64% of companies lost deals to language gaps (attributed to EIU)"
+      },
+      "decision": "direct-competitor",
+      "note": "Closest existing product to the hypothesis. The 64% EIU attribution is wrong - see 00_market_report.md, 'claim audit'."
+    },
+    {
+      "id": "competitor_lateral",
+      "type": "product",
+      "name": "Lateral",
+      "url": "https://www.uselateral.app/sales-roleplay/english",
+      "license": { "spdx": "N/A", "evidence": "https://www.uselateral.app/sales-roleplay/english", "verified_at": "2026-12-18", "method": "official product page" },
+      "observed": {
+        "positioning": "live voice English sales roleplay, 33 languages",
+        "buyer_source": "reads your company site; can 'drop in a domain and sell for someone else'",
+        "coaching": "ask for coaching mid-call, then resume; five-dimension score; Practice vs Assessment mode",
+        "pricing": "free in beta, unlimited practice"
+      },
+      "decision": "direct-competitor",
+      "note": "Already ships the 'read the public page, then simulate' mechanic that the BuyerRehearsal hypothesis treats as novel. Beta and free, so price is not the wedge."
+    },
+    {
+      "id": "competitor_witspeak",
+      "type": "product",
+      "name": "WitSpeak",
+      "url": "https://witspeak.ai/employee-training/sales",
+      "license": { "spdx": "N/A", "evidence": "https://witspeak.ai/employee-training/sales", "verified_at": "2026-12-18", "method": "official product page (markdown content negotiation)" },
+      "observed": {
+        "positioning": "sales English roleplay for teams, 'Hold your price in English'",
+        "design": "CEFR level per simulation (B1/B2), goals, target phrases, per-turn feedback with 'Better:' rewrites, manager panel with team averages",
+        "privacy": "no recordings shared; transcripts only with employee opt-in"
+      },
+      "decision": "direct-competitor",
+      "note": "The most complete published UX for the exact job: objection + phrase help + retry + manager report."
+    },
+    {
+      "id": "competitor_pavone",
+      "type": "product",
+      "name": "Pavone",
+      "url": "https://pavone.ai/",
+      "license": { "spdx": "N/A", "evidence": "https://pavone.ai/", "verified_at": "2026-12-18", "method": "official site" },
+      "observed": { "positioning": "AI sales roleplay, 29 languages and regional variants, one language per persona" },
+      "decision": "competitor-watch",
+      "note": "Multilingual coverage is table stakes, not a differentiator."
+    },
+    {
+      "id": "competitor_saleplay",
+      "type": "product",
+      "name": "SalePlay",
+      "url": "https://saleplay.co/",
+      "license": { "spdx": "N/A", "evidence": "https://saleplay.co/product", "verified_at": "2026-12-18", "method": "official site" },
+      "observed": { "positioning": "AI buyer built from your product docs and pricing; drills and assessments" },
+      "decision": "competitor-watch",
+      "note": "Shows the 'grounded in your own material' pattern is already standard."
+    },
+    {
+      "id": "adjacent_poised",
+      "type": "product",
+      "name": "Poised (shut down 2026-10-08)",
+      "url": "https://www.poised.com/",
+      "license": { "spdx": "N/A", "evidence": "https://www.poised.com/ (banner: 'Poised is shutting down on 10/8/2026')", "verified_at": "2026-12-18", "method": "official site banner" },
+      "observed": { "positioning": "real-time AI communication coach (filler words, pace, confidence) across 800+ tools" },
+      "decision": "counter-example",
+      "note": "A well-funded real-time coaching product that did not survive. Evidence that 'live coach' is hard to retain, not that the need is absent."
+    },
+    {
+      "id": "adjacent_whisperr",
+      "type": "product",
+      "name": "Whisperr (real-time translation) + its 2026 survey",
+      "url": "https://whisperr.co/research/language-barriers-business-growth-2026",
+      "license": { "spdx": "N/A", "evidence": "https://whisperr.co/research/language-barriers-business-growth-2026", "verified_at": "2026-12-18", "method": "official research page incl. methodology" },
+      "observed": {
+        "sample": "633 business leaders and workers, CloudResearch Connect, October 2026, unweighted, +/-4pp full sample",
+        "findings": "1 in 5 leaders lost a deal/client/partner to a language barrier; breakdowns most often in person (42%), video (31%), support (22%), sales calls (17%); 65% of workers in multilingual meetings have pretended to understand"
+      },
+      "decision": "market-evidence-weak",
+      "note": "Vendor-run, unweighted, no significance tests; the 17% sales-call share argues against sales calls being the primary site of language failure."
+    }
+  ]
+}

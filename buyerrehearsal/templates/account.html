@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>{{ title }} · {{ app_name }}</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="/static/logo.svg">
+</head>
+<body class="account-page">
+<main class="wrap account-wrap">
+  <a class="brand account-brand" href="/"><img src="/static/logo.svg" alt=""><span>{{ app_name }}</span></a>
+  <section class="panel account-card" aria-labelledby="account-title">
+    <h1 id="account-title">{{ title }}</h1>
+    <p class="account-message {{ status }}">{{ message }}</p>
+    {% if status == "reset" %}
+    <form id="reset-form">
+      <label>{{ labels.password }}<input type="password" name="password" minlength="10" autocomplete="new-password" required></label>
+      <label>{{ labels.password2 }}<input type="password" name="password2" minlength="10" autocomplete="new-password" required></label>
+      <p class="small">{{ labels.rules }}</p>
+      <p class="error" id="reset-error" role="alert"></p>
+      <button class="primary" type="submit">{{ labels.submit }}</button>
+    </form>
+    {% else %}
+    <p><a class="primary link-button" href="/">{{ labels.home }}</a></p>
+    {% endif %}
+  </section>
+</main>
+{{ account|json_script:"account-data" }}
+<script type="module" src="/static/account.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://buyerrehearsal.local/schema/negotiation-record-v1.json",
+  "title": "BuyerRehearsal negotiation record v1",
+  "description": "One record = one unique dialogue (deduplicated by source_id + dialogue.id_in_source). Rights are recorded per source, never per record. Synthetic records are marked synthetic=true and never counted as real evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["record_id", "source", "dialogue", "labels", "meta"],
+  "properties": {
+    "record_id": { "type": "string", "pattern": "^[a-z0-9_.:-]+$" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "url", "license_spdx", "license_verified_at", "access", "rights"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "license_spdx": {
+          "type": "string",
+          "description": "SPDX id of the license actually verified at the repository/dataset level, or 'NOASSERTION' / 'UNKNOWN' when no license text was found.",
+          "examples": ["CC-BY-4.0", "CC-BY-NC-4.0", "Apache-2.0", "CC0-1.0", "UNKNOWN"]
+        },
+        "license_verified_at": { "type": "string", "format": "date" },
+        "license_evidence_url": { "type": "string", "format": "uri" },
+        "access": { "enum": ["public", "gated", "request", "unknown"] },
+        "rights": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Four separate permissions. Public readability never implies any of them.",
+          "required": ["analysis", "train", "redistribute", "commercial"],
+          "properties": {
+            "analysis": { "type": "boolean" },
+            "train": { "type": "boolean" },
+            "redistribute": { "type": "boolean" },
+            "commercial": { "type": "boolean" }
+          }
+        },
+        "rights_note": { "type": "string" }
+      }
+    },
+    "dialogue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id_in_source", "language", "variant", "domain", "stage", "roles", "turns"],
+      "properties": {
+        "id_in_source": { "type": "string" },
+        "language": { "type": "string", "description": "BCP-47-ish, e.g. en, en-US." },
+        "variant": {
+          "enum": ["native", "l2", "mixed", "unknown"],
+          "description": "'l2' only when the source itself marks non-native production. Accent/non-native status is metadata, never a scoring penalty."
+        },
+        "domain": { "enum": ["consumer-bargaining", "b2b-first-call", "b2b-negotiation", "other"] },
+        "stage": {
+          "enum": ["cold-open", "discovery", "objection", "pricing", "close", "post-sale"],
+          "description": "Stage at which the labelled turn sits."
+        },
+        "segment": {
+          "enum": ["founder-seller", "sales-specialist", "freelancer", "consumer", "unknown"]
+        },
+        "objection": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "buyer_quote"],
+          "properties": {
+            "type": {
+              "enum": ["price", "incumbent", "timing", "authority", "trust-risk", "proof-roi", "product-gap", "process", "info-request", "none"]
+            },
+            "buyer_quote": { "type": "string" }
+          }
+        },
+        "roles": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["speaker", "role", "side"],
+            "properties": {
+              "speaker": { "type": "string" },
+              "role": { "type": "string" },
+              "side": { "enum": ["seller", "buyer"] }
+            }
+          }
+        },
+        "turns": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["speaker", "text", "move"],
+            "properties": {
+              "speaker": { "type": "string" },
+              "text": { "type": "string" },
+              "move": {
+                "enum": ["open", "small-talk", "discover", "clarify", "acknowledge", "value", "proof", "offer", "counter", "concede", "refuse", "test-commitment", "next-step", "close", "process"]
+              }
+            }
+          }
+        },
+        "outcome": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["result"],
+          "properties": {
+            "result": { "enum": ["deal", "no-deal", "stalled", "unclear"] },
+            "next_step": { "type": ["string", "null"] }
+          }
+        }
+      }
+    },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "tactic", "clarity_en", "meaning_preserved", "objection_response", "next_step", "rationale", "labeler"],
+      "properties": {
+        "level": {
+          "enum": ["strong", "medium", "weak", "failed"],
+          "description": "Overall level of the seller's handling of the labelled turns. See 03_labeling_rules.md."
+        },
+        "tactic": { "enum": ["strong", "medium", "weak", "failed", "not-applicable"] },
+        "clarity_en": {
+          "enum": ["strong", "medium", "weak", "failed", "not-applicable"],
+          "description": "Can a busy buyer parse the message in one pass? Grammar errors alone do not lower this."
+        },
+        "meaning_preserved": {
+          "enum": ["strong", "medium", "weak", "failed", "not-applicable"],
+          "description": "Does a corrected/coached rewrite keep the speaker's own claim, number and intent?"
+        },
+        "objection_response": { "enum": ["strong", "medium", "weak", "failed", "not-applicable"] },
+        "next_step": { "enum": ["strong", "medium", "weak", "failed", "not-applicable"] },
+        "rationale": { "type": "string", "minLength": 20 },
+        "corrected_reply": {
+          "type": ["string", "null"],
+          "description": "Required for weak/failed levels when the seller's turn can be repaired without inventing new facts."
+        },
+        "labeler": { "type": "string" }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["synthetic", "labeled_at", "split"],
+      "properties": {
+        "synthetic": { "type": "boolean" },
+        "labeled_at": { "type": "string", "format": "date" },
+        "split": {
+          "enum": ["pilot", "train", "dev", "test-closed"],
+          "description": "Closed test is excluded from any prompt-example pool and from fine-tuning."
+        },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

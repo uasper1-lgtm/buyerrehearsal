@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BuyerRehearsal · Mira</title>
+<link rel="icon" href="/static/logo.svg">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/mira.css">
+<link rel="stylesheet" href="/static/dialogue.css">
+<style>
+#language{width:auto;margin:0;font-size:14px;padding:9px 12px}
+.bar .brand{display:flex;gap:8px;align-items:center}
+#demo{font-size:13px;text-align:center;color:var(--muted)}
+#app{padding-top:22px}
+#app .title{margin-bottom:20px}
+#app .title h1{font-size:clamp(22px,3vw,34px)}
+#app .talk-layout{align-items:start}
+.demo-report{max-width:850px;margin:auto}
+.demo-report q{display:block;margin:12px 0;overflow-wrap:anywhere}
+.demo-pick{padding:22px;text-align:left;display:grid;gap:14px;align-content:start}
+.demo-pick:hover{border-color:var(--purple);transform:translateY(-2px)}
+.demo-pick p{font-weight:500}
+.demo-pick h3{margin:0}
+.demo-report .segment-live{padding:14px;border-radius:12px;background:#f7f6fc;margin:8px 0}
+.demo-report .segment-live.learner{background:#edfbf4}
+#mobile-demo{display:none}
+@media(max-width:760px){#demo{display:none}#mobile-demo{display:block;text-align:center;margin:12px 8px 0;font-size:12px}#app{padding-top:16px}.brand span{display:inline;font-size:16px}.bar{gap:8px}#language{max-width:115px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<button class="brand" data-go="practice"><img src="/static/logo.svg" alt=""><span>BuyerRehearsal</span></button>
+<div id="demo"></div>
+<select id="language" aria-label="Language">
+<option value="ru">Русский</option><option value="en">English</option><option value="zh">中文</option><option value="es">Español</option><option value="kk">Қазақша</option>
+</select>
+</div></header>
+<div class="muted" id="mobile-demo"></div>
+<main class="wrap" id="app"><p class="loading">BuyerRehearsal…</p></main>
+<div id="assistant-bubble" role="status" aria-live="polite" hidden></div>
+<div role="status" id="toast" aria-live="polite"></div>
+<script src="/static/icons.js"></script>
+<script type="module" src="/static/app.js"></script>
+</body></html>

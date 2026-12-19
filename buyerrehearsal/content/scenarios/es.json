@@ -1,0 +1,744 @@
+{
+  "meta": {
+    "language": "es"
+  },
+  "engine": {
+    "buyer_clarify": "Buena pregunta. {reveal}",
+    "buyer_pushback": "Eso sigue sonando a presentación. {pushback}",
+    "buyer_deeper": "Eso es concreto. {reveal}",
+    "buyer_promise": "Prometes más de lo que pedí. {probe}",
+    "buyer_segue": "{objection}",
+    "react_question": "Buena pregunta. {reveal}",
+    "react_specific": "Puedo seguir esa lógica. {objection}",
+    "react_vague": "Sigo sin imaginar cómo se aplica a nosotros. {objection}",
+    "react_promise": "No puedo tomarlo como un compromiso. {objection}",
+    "closing": "¿Y qué quieres exactamente de mí?",
+    "accept": "De acuerdo. Envíamelo y copia a {person}.",
+    "conditional": "Puedo aceptar una revisión corta, pero trae un ejemplo concreto.",
+    "decline": "Todavía no veo una razón para continuar.",
+    "no_commit": "Entonces no tenemos nada concreto.",
+    "strength.question": "Empezaste con una pregunta en lugar de un discurso.",
+    "strength.specific": "Usaste un detalle concreto que se puede comprobar.",
+    "strength.next": "Nombraste un siguiente paso y quién lo posee.",
+    "strength.short": "Mantuviste la respuesta lo bastante corta para seguirla.",
+    "improve.vague": "La respuesta siguió siendo abstracta.",
+    "improve.promise": "Añadiste un compromiso que el comprador no pidió.",
+    "improve.next": "El siguiente paso no tenía responsable ni fecha.",
+    "improve.clarify": "Respondiste antes de comprobar qué importaba.",
+    "improve.length": "La respuesta era demasiado larga para una conversación real.",
+    "why.vague": "Sin un detalle concreto, el comprador no puede juzgar encaje ni riesgo.",
+    "why.promise": "Un compromiso sin verificar crea una promesa que quizá tengas que romper.",
+    "why.next": "Un siguiente paso vago deja que la conversación termine sin decisión.",
+    "why.clarify": "Una pregunta aclaratoria suele revelar el criterio real de decisión.",
+    "why.length": "Los turnos largos esconden la idea principal e invitan a interrumpir.",
+    "exercise.clarify": "Repite la misma objeción: haz una pregunta antes de defender tu postura.",
+    "exercise.example": "Repite: mantén la afirmación y añade un ejemplo comprobable en una frase.",
+    "exercise.next": "Repite: propone acción, responsable y fecha en una línea.",
+    "exercise.short": "Repite: di lo mismo en 35 palabras y para.",
+    "outcome.accepted": "El comprador aceptó un siguiente paso concreto.",
+    "outcome.proposed": "Propusiste un siguiente paso, pero el comprador no se comprometió.",
+    "outcome.declined": "El comprador no aceptó continuar.",
+    "summary.accepted": "La conversación terminó con una acción, un responsable y una fecha.",
+    "summary.proposed": "La conversación terminó con una propuesta, no con un acuerdo.",
+    "summary.declined": "La conversación no produjo una razón para continuar.",
+    "coach.fallback": "Pregunta por los criterios de decisión del comprador antes de responder.",
+    "strength.pause": "Usaste una pausa para separar la idea de la petición.",
+    "strength.question_live": "Hiciste una pregunta real a la audiencia.",
+    "improve.pace": "El ritmo subió por encima de un rango cómodo.",
+    "improve.filler": "Una muletilla ocupó el lugar de una pausa.",
+    "improve.framing": "Tu cara salió del encuadre durante parte de la respuesta.",
+    "improve.hands": "Tus manos se quedaron fuera del encuadre.",
+    "improve.no_example": "No apareció un ejemplo concreto en la respuesta.",
+    "exercise.pause": "Repite la última frase y mantén un segundo completo antes de la petición.",
+    "exercise.pace": "Repite el mismo contenido más despacio y marca una pausa antes de la cifra clave.",
+    "exercise.filler": "Sustituye la muletilla por una pausa de un segundo.",
+    "exercise.framing": "Pon la cámara a la altura de los ojos y mantén toda la cara en el encuadre.",
+    "exercise.hands": "Trae ambas manos al encuadre para una comparación.",
+    "why.pace": "Quien escucha necesita pausas para separar afirmaciones de pruebas.",
+    "why.filler": "Una pausa suena más deliberada que una muletilla.",
+    "why.framing": "Si la cara no se ve, el canal visual no se puede evaluar.",
+    "why.hands": "Con las manos fuera del encuadre, el gesto no se puede evaluar.",
+    "why.example": "Una afirmación sin ejemplo cuesta más de creer y recordar.",
+    "summary.practice": "La repetición terminó. Usa el análisis para elegir una próxima restricción.",
+    "summary.partial": "Solo estaban disponibles parte de las señales, así que el análisis usa lo medido.",
+    "summary.text_only": "Análisis solo de texto: no se midieron voz ni cámara.",
+    "summary.live": "La reunión en vivo terminó. Confirma el resultado y elige un ejercicio.",
+    "limits.video": "Los datos de cámara no están disponibles; no se evalúan encuadre ni gestos.",
+    "limits.voice": "Los datos de voz no están disponibles; no se evalúan ritmo ni pausas.",
+    "limits.pulse": "No se aceptó una exportación de sensor de pulso real. El pulso no entra en la nota.",
+    "limits.text": "El texto no está disponible; no se evalúan formulación ni estructura.",
+    "exercise.vague": "Repite: añade un detalle concreto y un siguiente paso más claro.",
+    "exercise.length": "Repite: di lo mismo en una frase más corta y para.",
+    "exercise.promise": "Repite: sustituye la garantía por algo que puedas verificar hoy.",
+    "exercise.no_example": "Repite: añade un ejemplo que el comprador pueda comprobar.",
+    "summary.voice_only": "Solo se midió la voz. No había transcripción.",
+    "summary.video_only": "Solo se midió la cámara. No había transcripción ni voz.",
+    "summary.silent": "No hubo transcripción, voz ni señal de cámara en este intento.",
+    "summary.no_transcript": "No había transcripción. El análisis usa solo voz y cámara."
+  },
+  "scenarios": {
+    "pitch_60": {
+      "title": "El pitch de 60 segundos",
+      "role": "Fundador",
+      "context": "Tienes un minuto con una inversora que hoy ha escuchado veinte pitches. Interrumpirá con preguntas de ingresos, mercado y defensa.",
+      "goal": "Conseguir una segunda reunión. No un cheque hoy.",
+      "constraints": [
+        "No inventes tamaño de mercado ni cifras de crecimiento.",
+        "La primera respuesta debe durar menos de 60 segundos."
+      ],
+      "facts": [
+        "40 equipos de pago y 18.000 dólares de ingresos recurrentes mensuales.",
+        "La rotación es del 2% mensual en los últimos dos trimestres.",
+        "Tres pilotos logísticos renovaron sin descuento."
+      ],
+      "questions": [
+        "¿Cuál es tu ingresos anuales?",
+        "¿Por qué una plataforma grande no copiará esto?",
+        "¿Qué midieron realmente las renovaciones?"
+      ],
+      "buyer": "Inversora",
+      "opening": "Tienes un minuto. ¿Qué estás construyendo y por qué ahora?",
+      "reveal": "Sustituimos el alta de proveedores hecha en hojas de cálculo. Tres equipos logísticos renovaron tras reducir el alta a la mitad.",
+      "pushback": "Eso es la descripción de la categoría, no tu ventaja. ¿Qué hacen distinto los clientes tras cambiar?",
+      "probe": "Vendes un alta más rápida. ¿Qué impide que una plataforma grande lo empaquete el próximo trimestre?",
+      "objection": "Tu tracción parece pequeña. ¿Por qué dedicar una reunión de socio a esto y no a un equipo con diez veces más ingresos?",
+      "accept": "Envíame las métricas que has descrito y reserva treinta minutos con mi asociado.",
+      "conditional": "Haré un seguimiento si traes dos clientes que renovaron y sus cifras antes y después.",
+      "decline": "Es demasiado pronto para nosotros. Vuelve cuando la retención esté probada en una cohorte mayor.",
+      "model": [
+        "Nuestra ventaja es el alta de proveedores para logística.",
+        "Tres clientes renovaron tras reducir el alta a la mitad.",
+        "Por ejemplo, un equipo eliminó dos traspasos manuales.",
+        "¿Podríamos comparar tu cartera con este caso la próxima semana?"
+      ],
+      "concerns": [
+        "Duda del tamaño de la oportunidad.",
+        "No cree que la tracción sea diferenciada.",
+        "Necesita una razón para actuar ahora."
+      ],
+      "concern_ok": 1,
+      "clarifiers": [
+        "¿Qué parte de la tracción haría que mereciera una reunión de socio?",
+        "¿Quieres una demo del alta?",
+        "¿Por qué crees que el mercado es pequeño?"
+      ],
+      "clarifier_ok": 0,
+      "hedges": [
+        "Podemos compartir un desglose por cohortes bajo NDA.",
+        "Garantizamos llegar a 1 millón el próximo trimestre.",
+        "Toda empresa logística necesita esto."
+      ],
+      "hedge_ok": 0,
+      "focus": "structure",
+      "difficulty": 1
+    },
+    "procurement_discount": {
+      "title": "La exigencia de descuento",
+      "role": "Ejecutivo de cuentas",
+      "context": "Un responsable de compras exige un 20% de descuento pero no explica los criterios ni el presupuesto.",
+      "goal": "Proteger el precio aprobado y descubrir el criterio real de decisión.",
+      "constraints": [
+        "Solo puedes ofrecer un 12% con pago anual por adelantado.",
+        "No insinúes un descuento que no puedes aprobar."
+      ],
+      "facts": [
+        "El precio de lista es 24.000 dólares al año.",
+        "La implantación tarda diez días laborables.",
+        "El precio por volumen empieza en 50 licencias; esta cuenta tiene 18."
+      ],
+      "questions": [
+        "¿Pueden igualar el precio del competidor?",
+        "¿Qué pasa si firmamos antes de fin de trimestre?",
+        "¿Por qué la implantación no es gratis?"
+      ],
+      "buyer": "Responsable de compras",
+      "opening": "Vuestro precio está por encima de la otra oferta. Dadnos un 20% o lo dejamos aquí.",
+      "reveal": "Al consejo le importa menos el precio que el riesgo de cambio. Si la implantación se retrasa, es mi problema.",
+      "pushback": "Todos dicen que son diferentes. Dime qué incluye vuestro precio que la otra oferta deja fuera.",
+      "probe": "Quieres mantener el precio. ¿Qué estás dispuesto a poner por escrito sobre la implantación?",
+      "objection": "Sigo sin saber qué incluye vuestro precio. ¿Por qué debería recomendaros sin descuento?",
+      "accept": "Enviad el alcance escrito y la opción del 12% anual. Lo llevo al consejo.",
+      "conditional": "Puedo apoyar un 12% anual si añadís un hito de implantación por escrito.",
+      "decline": "Sin descuento no puedo avanzar.",
+      "model": [
+        "El precio incluye implantación y un responsable de éxito.",
+        "La implantación tarda diez días con dos hitos.",
+        "Por ejemplo, el primer hito es la aceptación de la importación de datos.",
+        "¿Podemos confirmar qué riesgo preocupa más al consejo?"
+      ],
+      "concerns": [
+        "La otra oferta es más barata de precio.",
+        "El comprador oculta los criterios reales.",
+        "El comprador quiere una concesión antes de comprometerse."
+      ],
+      "concern_ok": 1,
+      "clarifiers": [
+        "¿Qué necesitaría ver el consejo para considerar cubierto el riesgo?",
+        "¿Puedes compartir la otra oferta?",
+        "¿Resolvería esto una prueba gratuita?"
+      ],
+      "clarifier_ok": 0,
+      "hedges": [
+        "Podemos ofrecer un 12% con pago anual.",
+        "Podemos dar cualquier descuento que necesites.",
+        "Garantizamos que la implantación nunca se retrasará."
+      ],
+      "hedge_ok": 0,
+      "focus": "negotiation",
+      "difficulty": 2
+    },
+    "incumbent_switch": {
+      "title": "El proveedor fiel",
+      "role": "Ejecutivo de cuentas",
+      "context": "El COO lleva tres años con el mismo proveedor. Un director de operaciones respetado se opone al cambio.",
+      "goal": "Descubrir el coste oculto de seguir igual y acordar un paso de bajo riesgo.",
+      "constraints": [
+        "No afirmes una migración sin interrupciones.",
+        "No ataques personalmente al opositor interno."
+      ],
+      "facts": [
+        "Una herramienta de migración mueve el historial.",
+        "Se incluye una ejecución paralela de seis semanas.",
+        "Dos clientes de referencia corrieron en paralelo ocho semanas.",
+        "El último cliente encontró un 0,4% de discrepancias la primera semana."
+      ],
+      "questions": [
+        "¿Qué pasa con tres años de registros?",
+        "¿Quién operará ambos sistemas durante la transición?",
+        "¿Por qué los dos últimos clientes ampliaron la ejecución paralela?"
+      ],
+      "buyer": "Director de operaciones",
+      "opening": "Ya tenemos un proveedor que funciona. ¿Por qué sometería a mi equipo a un cambio?",
+      "reveal": "Mi verdadera preocupación son las dos semanas en que ambos sistemas corren y nadie sabe qué registro es correcto.",
+      "pushback": "Eso es una lista de funciones. Dime cómo afecta el cambio a mi equipo semana a semana.",
+      "probe": "Dices que la migración está incluida. ¿Qué hacéis exactamente si los recuentos no cuadran?",
+      "objection": "Mi directora de operaciones dice que esto creará una segunda fuente de verdad. ¿Por qué se equivoca?",
+      "accept": "Organiza una llamada con ella y trae el plan de ejecución paralela.",
+      "conditional": "Revisaré un plan escrito, pero no prometeré un cambio este trimestre.",
+      "decline": "El riesgo supera el beneficio. Nos quedamos como estamos.",
+      "model": [
+        "La migración incluye seis semanas en paralelo.",
+        "Asignamos un ingeniero para conciliar registros a diario.",
+        "Por ejemplo, el último cliente encontró un 0,4% de discrepancias la primera semana.",
+        "¿Podemos revisar el despliegue con tu directora de operaciones?"
+      ],
+      "concerns": [
+        "El COO teme una interrupción operativa.",
+        "El COO quiere evitar un conflicto interno.",
+        "El COO no ha visto el coste de seguir igual."
+      ],
+      "concern_ok": 0,
+      "clarifiers": [
+        "¿Qué parte del cambio crearía más riesgo para tu equipo?",
+        "¿Quieres una llamada con un cliente de referencia?",
+        "¿Por qué se opone tu directora?"
+      ],
+      "clarifier_ok": 0,
+      "hedges": [
+        "Podemos mantener ambos sistemas en paralelo seis semanas.",
+        "Garantizamos que no habrá interrupciones.",
+        "Tu directora cambiará de opinión."
+      ],
+      "hedge_ok": 0,
+      "focus": "negotiation",
+      "difficulty": 3
+    },
+    "budget_defense": {
+      "title": "Defiende el presupuesto",
+      "role": "Responsable de operaciones",
+      "context": "El CFO interrumpe cada pocas frases, cuestiona el caso de negocio y pregunta por qué no contratar otro analista.",
+      "goal": "Mantener vivo el proyecto con una decisión más pequeña y basada en pruebas.",
+      "constraints": [
+        "No prometas reducciones de plantilla.",
+        "Usa solo las cifras aprobadas del piloto."
+      ],
+      "facts": [
+        "El piloto ahorró 1.200 horas de analista al año.",
+        "El programa cuesta 60.000 dólares el primer año.",
+        "La recuperación fue de siete meses en el piloto."
+      ],
+      "questions": [
+        "¿Por qué no contratar un analista más barato?",
+        "¿Qué pasa si el ahorro no se repite?",
+        "¿Qué equipo responde por la cifra?"
+      ],
+      "buyer": "Director financiero",
+      "opening": "Tengo cinco minutos. ¿Por qué esto es mejor que contratar otro analista?",
+      "reveal": "El piloto ahorró 1.200 horas, pero el equipo dueño de esas horas ya está al límite. Contratar tarda cuatro meses.",
+      "pushback": "Eso es una historia de costes. Necesito saber qué cambia en la cuenta de resultados y quién es responsable.",
+      "probe": "Citas ahorros. ¿Quién firmó la línea base?",
+      "objection": "Puedo recortar el presupuesto y aun así cumplir el objetivo. ¿Por qué debería sobrevivir este proyecto?",
+      "accept": "Trae al dueño de la línea base y un alcance menor a la próxima revisión.",
+      "conditional": "Financiaré una extensión a dos equipos solo si el dueño confirma las horas.",
+      "decline": "El caso no es suficientemente sólido. Quitadlo del plan.",
+      "model": [
+        "El piloto ahorró 1.200 horas de analista al año.",
+        "La línea base la firmó el responsable de servicios compartidos.",
+        "Por ejemplo, un equipo cerró su acumulación dos semanas antes.",
+        "¿Podemos revisar una extensión menor con el dueño de la línea base?"
+      ],
+      "concerns": [
+        "El CFO duda que el ahorro sea real.",
+        "El CFO prueba si el dueño defenderá la cifra.",
+        "El CFO quiere un compromiso menor."
+      ],
+      "concern_ok": 0,
+      "clarifiers": [
+        "¿Qué parte de la línea base quieres que verifique el dueño?",
+        "¿Cancelamos el proyecto?",
+        "¿Por qué no confías en el piloto?"
+      ],
+      "clarifier_ok": 0,
+      "hedges": [
+        "Podemos ampliar primero el piloto a dos equipos.",
+        "Garantizamos el mismo ahorro en todos los equipos.",
+        "Sustituiremos a dos analistas."
+      ],
+      "hedge_ok": 0,
+      "focus": "structure",
+      "difficulty": 3
+    },
+    "tech_skeptic_demo": {
+      "title": "El ingeniero escéptico",
+      "role": "Ingeniero de soluciones",
+      "context": "Un ingeniero veterano ha visto demasiadas demos. Le importan la seguridad, la ubicación de los datos y qué falla a escala.",
+      "goal": "Ganar una evaluación técnica, no aplausos.",
+      "constraints": [
+        "No prometas integraciones a medida.",
+        "No respondas fuera de la documentación de seguridad publicada."
+      ],
+      "facts": [
+        "El informe SOC 2 Type II está disponible.",
+        "Los datos de la UE pueden quedarse en la región UE.",
+        "La API tiene endpoints REST y webhooks firmados.",
+        "Los webhooks fallidos se reintentan con retroceso durante 24 horas."
+      ],
+      "questions": [
+        "¿Dónde se almacenan los datos y quién accede?",
+        "¿Qué pasa si falla un webhook?",
+        "¿Podéis soportar nuestro SSO a medida?"
+      ],
+      "buyer": "Ingeniero veterano",
+      "opening": "Sáltate las diapositivas. ¿Dónde viven nuestros datos y qué ve vuestro equipo de soporte?",
+      "reveal": "Nuestro proveedor anterior tuvo una caída regional y no tenía página de estado. Necesito saber qué publicáis y qué no.",
+      "pushback": "Eso es lenguaje de marketing. Dame el documento y el modo de fallo.",
+      "probe": "Dices webhooks firmados. ¿Qué pasa si estamos caídos una hora?",
+      "objection": "Sigo sin saber si vuestra API aguanta nuestro volumen. ¿Por qué dedicar una semana a evaluar?",
+      "accept": "Enviad el paquete de seguridad y una clave de sandbox. Probaré el webhook.",
+      "conditional": "Evaluaré la API si mostráis el comportamiento de reintento en el sandbox.",
+      "decline": "Esto no está listo para nuestro entorno.",
+      "model": [
+        "Los datos pueden quedarse en la región UE.",
+        "La API usa REST y webhooks firmados.",
+        "Por ejemplo, los webhooks fallidos se reintentan con retroceso durante 24 horas.",
+        "¿Podemos probar juntos la ruta de fallo en un sandbox?"
+      ],
+      "concerns": [
+        "El ingeniero duda del control y acceso a datos.",
+        "El ingeniero espera un fallo operativo oculto.",
+        "El ingeniero necesita una razón para invertir tiempo."
+      ],
+      "concern_ok": 0,
+      "clarifiers": [
+        "¿Qué ruta de fallo probarías primero en el sandbox?",
+        "¿Quieres un descuento?",
+        "¿Por qué eres escéptico?"
+      ],
+      "clarifier_ok": 0,
+      "hedges": [
+        "Podemos mostrar el registro de reintentos en el sandbox.",
+        "Soportamos cualquier proveedor de SSO.",
+        "Nuestra API nunca falla."
+      ],
+      "hedge_ok": 0,
+      "focus": "negotiation",
+      "difficulty": 2
+    },
+    "team_pitch": {
+      "title": "Presenta la idea al equipo",
+      "role": "Líder de proyecto",
+      "context": "Presentas una idea nueva a un equipo capaz que ha vivido dos lanzamientos fallidos.",
+      "goal": "Conseguir un compromiso real con un sprint de descubrimiento de dos semanas.",
+      "constraints": [
+        "No ocultes la dependencia de una API externa.",
+        "No prometas una fecha de lanzamiento."
+      ],
+      "facts": [
+        "Dos ingenieros están disponibles para el descubrimiento.",
+        "La API del proveedor tiene sandbox pero no SLA.",
+        "El lanzamiento anterior falló porque se saltó el descubrimiento."
+      ],
+      "questions": [
+        "¿Qué construiremos exactamente en dos semanas?",
+        "¿Qué pasa si la API del proveedor cambia?",
+        "¿Quién decide si continuamos?"
+      ],
+      "buyer": "Equipo de ingeniería",
+      "opening": "Ya hemos oído grandes planes. ¿Qué tiene de distinto este?",
+      "reveal": "La última vez saltamos el descubrimiento y construimos lo incorrecto. Quiero dos semanas para probar el supuesto más arriesgado.",
+      "pushback": "Eso sigue siendo un plan. ¿Qué tendremos al final de las dos semanas?",
+      "probe": "Dependes de una API externa. ¿Qué pasa si cambia debajo de nosotros?",
+      "objection": "¿Por qué empezar ahora y no esperar a la revisión del roadmap?",
+      "accept": "Vale. Reserva el sprint y define la puerta de decisión.",
+      "conditional": "Nos uniremos si el sprint tiene una condición de parada escrita.",
+      "decline": "No es prioritario. Se queda en la lista.",
+      "model": [
+        "El sprint prueba un supuesto: si los equipos usarán el flujo.",
+        "Tendremos un prototipo funcional y cinco entrevistas.",
+        "Por ejemplo, el lanzamiento anterior falló antes de la primera entrevista.",
+        "¿Podemos acordar la condición de parada antes de empezar?"
+      ],
+      "concerns": [
+        "El equipo teme repetir un lanzamiento fallido.",
+        "El equipo necesita una puerta de decisión clara.",
+        "El equipo duda de la dependencia externa."
+      ],
+      "concern_ok": 0,
+      "clarifiers": [
+        "¿Qué haría que este sprint mereciera vuestro tiempo?",
+        "¿Lo aprobaréis ahora?",
+        "¿Por qué falló el lanzamiento anterior?"
+      ],
+      "clarifier_ok": 0,
+      "hedges": [
+        "Podemos sustituir la API si el sandbox falla.",
+        "Garantizamos el lanzamiento en seis semanas.",
+        "La API nunca cambiará."
+      ],
+      "hedge_ok": 0,
+      "focus": "structure",
+      "difficulty": 2
+    },
+    "scope_timeline": {
+      "title": "Alcance y plazos",
+      "role": "Responsable de entrega",
+      "context": "Un cliente quiere una fecha fija antes del descubrimiento. Tu equipo no puede confirmarla sin acceso a datos.",
+      "goal": "Acordar un punto de control de descubrimiento y proteger al equipo de una promesa sin confirmar.",
+      "constraints": [
+        "No confirmes una fecha de lanzamiento.",
+        "No culpes al equipo de datos del cliente."
+      ],
+      "facts": [
+        "El descubrimiento tarda una semana.",
+        "El desarrollo tarda seis semanas tras el acceso a datos.",
+        "La exportación de datos del cliente lleva dos semanas de retraso."
+      ],
+      "questions": [
+        "¿Podéis garantizar la fecha?",
+        "¿Por qué importa el acceso a datos?",
+        "¿Y si añadimos la app móvil?"
+      ],
+      "buyer": "Responsable de programa del cliente",
+      "opening": "Necesitamos una fecha fija. ¿Podéis comprometeros al día uno del próximo mes?",
+      "reveal": "Nuestro consejo informa contra esa fecha. Si se retrasa, necesito explicar por qué antes de que ocurra.",
+      "pushback": "Eso es proceso. Necesito una fecha que pueda poner en el plan.",
+      "probe": "Pides una fecha sin acceso a datos. ¿Qué no me estás contando?",
+      "objection": "No puedo llevar un plan abierto al consejo. ¿Por qué empezar sin fecha?",
+      "accept": "Agendemos el descubrimiento y revisemos la fecha tras el acceso a datos.",
+      "conditional": "Aceptaré una fecha de control si mostráis la lista de dependencias.",
+      "decline": "Esperaremos a que podáis comprometeros.",
+      "model": [
+        "Podemos comprometer un punto de control, no una fecha de lanzamiento.",
+        "El desarrollo empieza tras el acceso a datos y tarda seis semanas.",
+        "Por ejemplo, la exportación lleva dos semanas de retraso.",
+        "¿Podemos revisar la fecha tras la primera muestra de datos?"
+      ],
+      "concerns": [
+        "El cliente necesita certeza para el consejo.",
+        "El cliente oculta una dependencia de datos.",
+        "El cliente quiere un compromiso antes de aclarar el alcance."
+      ],
+      "concern_ok": 1,
+      "clarifiers": [
+        "¿Qué dependencia haría imposible la fecha?",
+        "¿Podéis darnos la fecha hoy?",
+        "¿Por qué llegan tarde los datos?"
+      ],
+      "clarifier_ok": 0,
+      "hedges": [
+        "Podemos lanzar seis semanas después del acceso a datos.",
+        "Garantizamos el día uno del próximo mes.",
+        "Los datos llegarán a tiempo."
+      ],
+      "hedge_ok": 0,
+      "focus": "negotiation",
+      "difficulty": 3
+    },
+    "salary_partnership": {
+      "title": "Negocia las condiciones",
+      "role": "Especialista senior",
+      "context": "Negocias un aumento o un acuerdo de colaboración con un jefe que dice que los presupuestos están congelados.",
+      "goal": "Acordar una vía de revisión con un criterio medible, sin ultimátum.",
+      "constraints": [
+        "No amenaces con irte.",
+        "No inventes una oferta competidora."
+      ],
+      "facts": [
+        "Tu alcance creció con dos cuentas este año.",
+        "La banda de mercado está un 12–18% por encima de tu salario base.",
+        "Es posible una revisión a seis meses fuera del ciclo anual.",
+        "Las dos cuentas añadieron 400.000 dólares de pipeline."
+      ],
+      "questions": [
+        "¿Qué evidencia tienes de la banda de mercado?",
+        "¿Por qué hacer una excepción?",
+        "¿Qué pasa si la revisión no cambia nada?"
+      ],
+      "buyer": "Jefe",
+      "opening": "Los presupuestos están congelados. No puedo cambiar tu compensación este ciclo.",
+      "reveal": "Puedo defender una excepción si el caso se ata al alcance y a un resultado medible, no solo al mercado.",
+      "pushback": "Eso es una petición general. ¿Qué cambió en tu alcance que yo pueda defender arriba?",
+      "probe": "Mencionas una banda de mercado. ¿De dónde sale y qué rol es comparable?",
+      "objection": "¿Por qué gastaría capital político en esto ahora y no en el próximo ciclo?",
+      "accept": "Escribe el cambio de alcance y el criterio de revisión. Lo llevaré a RR. HH.",
+      "conditional": "Puedo apoyar una revisión a seis meses si el criterio es medible y lo compartimos.",
+      "decline": "No es el momento. Lo vemos el año que viene.",
+      "model": [
+        "Asumí dos cuentas y la previsión de renovaciones.",
+        "La banda de mercado para este alcance es un 12–18% mayor.",
+        "Por ejemplo, las dos cuentas añadieron 400.000 dólares de pipeline.",
+        "¿Podemos acordar una revisión a seis meses con un criterio medible?"
+      ],
+      "concerns": [
+        "El jefe necesita un caso defendible arriba.",
+        "El jefe quiere evitar un precedente.",
+        "El jefe duda de la comparación de mercado."
+      ],
+      "concern_ok": 0,
+      "clarifiers": [
+        "¿Qué resultado lo haría defendible ante RR. HH.?",
+        "¿Aprobarás el aumento?",
+        "¿Por qué están congelados los presupuestos?"
+      ],
+      "clarifier_ok": 0,
+      "hedges": [
+        "Podemos acordar una revisión a seis meses.",
+        "Me iré si dices que no.",
+        "Ya tengo una oferta mejor."
+      ],
+      "hedge_ok": 0,
+      "focus": "negotiation",
+      "difficulty": 3
+    },
+    "hostile_qa": {
+      "title": "La pregunta hostil",
+      "role": "Ponente",
+      "context": "Durante una presentación, alguien del público llama juguete a tu producto y pregunta por qué debería confiar en él.",
+      "goal": "Mantener la calma, reconocer la preocupación y ofrecer un dato verificable.",
+      "constraints": [
+        "No ataques a quien pregunta.",
+        "No exageres ni enumeres todas las funciones."
+      ],
+      "facts": [
+        "El producto lleva 14 meses en producción.",
+        "Dos clientes regulados pasaron su revisión de seguridad.",
+        "El equipo publica el historial de incidentes."
+      ],
+      "questions": [
+        "¿Cuántos incidentes habéis tenido?",
+        "¿Quién os audita?",
+        "¿Por qué una empresa seria compraría esto?"
+      ],
+      "buyer": "Miembro del público",
+      "opening": "Esto suena a juguete. ¿Por qué una empresa seria debería confiaros sus datos de producción?",
+      "reveal": "He visto herramientas fallar en producción. Me importa el historial de incidentes y quién responde, no la demo.",
+      "pushback": "Eso es una defensa, no evidencia. ¿Qué puedo comprobar?",
+      "probe": "Dices clientes regulados. ¿Qué revisión pasaron y puedes nombrar el estándar?",
+      "objection": "Así que es seguro porque dos clientes se quedaron. ¿Por qué es suficiente?",
+      "accept": "Enviad el historial de incidentes y el resumen de seguridad. Los leeré.",
+      "conditional": "Me lo tomaré en serio si publicáis el historial de incidentes que mencionáis.",
+      "decline": "No estoy convencido. Esto no es para nosotros.",
+      "model": [
+        "El producto lleva 14 meses en producción.",
+        "Dos clientes regulados pasaron la revisión de seguridad.",
+        "Por ejemplo, nuestro historial de incidentes es público.",
+        "¿El resumen de seguridad respondería a tu preocupación?"
+      ],
+      "concerns": [
+        "Quien pregunta duda de la fiabilidad en producción.",
+        "Quien pregunta quiere evidencia pública, no garantías.",
+        "Quien pregunta está midiendo tu temple."
+      ],
+      "concern_ok": 1,
+      "clarifiers": [
+        "¿Qué evidencia haría verificable la afirmación de fiabilidad?",
+        "¿Por qué eres tan hostil?",
+        "¿Quieres una demo?"
+      ],
+      "clarifier_ok": 0,
+      "hedges": [
+        "Podemos compartir el historial de incidentes y el alcance de la revisión.",
+        "Nunca hemos tenido un incidente.",
+        "Somos completamente seguros."
+      ],
+      "hedge_ok": 0,
+      "focus": "structure",
+      "difficulty": 2
+    },
+    "unclear_question": {
+      "title": "La pregunta que no entiendes",
+      "role": "Ponente",
+      "context": "Alguien del público hace una pregunta larga y confusa que mezcla dos temas. Una parte no la sabes.",
+      "goal": "Aclarar la pregunta, responder lo que sabes y nombrar el límite con honestidad.",
+      "constraints": [
+        "No faroles.",
+        "No respondas a otra pregunta."
+      ],
+      "facts": [
+        "Conoces los límites actuales de integración.",
+        "No sabes la fecha del cliente móvil en el roadmap.",
+        "Puedes consultar al equipo de producto."
+      ],
+      "questions": [
+        "¿Puedes repetir la pregunta?",
+        "¿Qué quieres decir con escala?",
+        "¿Cuándo saldrá el móvil?"
+      ],
+      "buyer": "Miembro del público",
+      "opening": "¿Esto funciona con nuestro sistema antiguo y cuándo arreglará la versión móvil el problema de latencia?",
+      "reveal": "Estoy preguntando dos cosas: si el conector antiguo es real y si el móvil resolverá la latencia. No sé si están relacionadas.",
+      "pushback": "Has respondido la mitad fácil. ¿Y la parte que me importa?",
+      "probe": "Dices que no sabes la fecha. ¿Es un no o simplemente no quieres decirlo?",
+      "objection": "Sigo sin entender si esto resuelve nuestro problema. ¿Por qué debería seguir interesado?",
+      "accept": "Enviad los límites de integración y la pregunta del roadmap móvil al equipo de producto.",
+      "conditional": "Haré seguimiento si nombras el límite exacto y quién responde por el roadmap.",
+      "decline": "Es demasiado vago para evaluarlo.",
+      "model": [
+        "Separo las dos preguntas.",
+        "El conector antiguo soporta el formato de exportación actual.",
+        "No sé la fecha del móvil; la posee el equipo de producto.",
+        "¿Podemos confirmar cuál de las dos importa más para tu decisión?"
+      ],
+      "concerns": [
+        "La pregunta mezcla dos asuntos distintos.",
+        "Quien pregunta quiere un límite honesto.",
+        "Quien pregunta prueba si faroleas."
+      ],
+      "concern_ok": 0,
+      "clarifiers": [
+        "¿Cuál de las dos preguntas bloquea tu decisión?",
+        "¿Puedes repetirla?",
+        "¿Por qué necesitas el móvil?"
+      ],
+      "clarifier_ok": 0,
+      "hedges": [
+        "No sé la fecha del móvil; puedo preguntar al equipo de producto.",
+        "El móvil saldrá el próximo trimestre seguro.",
+        "Nuestro conector antiguo lo resuelve todo."
+      ],
+      "hedge_ok": 0,
+      "focus": "structure",
+      "difficulty": 2
+    },
+    "next_step_close": {
+      "title": "Pide el siguiente paso",
+      "role": "Ejecutivo de cuentas",
+      "context": "El comprador está interesado pero repite “mantengamos el contacto”. Necesitas un siguiente paso concreto sin presionar.",
+      "goal": "Acordar una acción, un responsable y una fecha.",
+      "constraints": [
+        "No inventes urgencia.",
+        "No pidas una decisión que el comprador no pueda tomar."
+      ],
+      "facts": [
+        "Hay una revisión técnica de 30 minutos disponible.",
+        "Debe unirse el responsable de seguridad del comprador.",
+        "El comprador viaja la próxima semana."
+      ],
+      "questions": [
+        "¿Qué te gustaría ver ahora?",
+        "¿Podemos reservar algo?",
+        "¿Por qué no es prioritario?"
+      ],
+      "buyer": "Director de operaciones",
+      "opening": "Es interesante. Mantengamos el contacto y lo vemos más adelante.",
+      "reveal": "Me interesa, pero no lo empujaré internamente sin una razón clara y un primer paso pequeño.",
+      "pushback": "Eso es un cierre cortés. ¿Qué quieres que haga exactamente?",
+      "probe": "Pides una reunión. ¿Quién tiene que estar en la sala para que importe?",
+      "objection": "No puedo comprometer un despliegue. ¿Por qué comprometería una revisión?",
+      "accept": "Reserva la revisión técnica para el jueves e invita a mi responsable de seguridad.",
+      "conditional": "Iré a una revisión de 30 minutos si está vuestro responsable de seguridad y salimos con una decisión.",
+      "decline": "Lo dejamos por ahora.",
+      "model": [
+        "Pido una revisión técnica de 30 minutos.",
+        "Tu responsable de seguridad y nuestro ingeniero deberían estar.",
+        "Por ejemplo, el jueves por la mañana sigue libre.",
+        "¿Podemos reservarla ahora y salir con un sí o un no?"
+      ],
+      "concerns": [
+        "El comprador quiere evitar un proceso de venta abierto.",
+        "El comprador necesita a las personas correctas.",
+        "El comprador no está listo para decidir."
+      ],
+      "concern_ok": 0,
+      "clarifiers": [
+        "¿Quién debe estar en la revisión para que sea útil?",
+        "¿Podemos reservar el viernes?",
+        "¿Por qué evitas decidir?"
+      ],
+      "clarifier_ok": 0,
+      "hedges": [
+        "Podemos limitar la revisión a 30 minutos.",
+        "Esta oferta caduca mañana.",
+        "Tienes que decidir hoy."
+      ],
+      "hedge_ok": 0,
+      "focus": "negotiation",
+      "difficulty": 1
+    },
+    "discovery_renewal": {
+      "title": "La renovación “estamos bien”",
+      "role": "Responsable de éxito del cliente",
+      "context": "Un cliente renueva automáticamente pero dice que todo está bien. El uso está plano y un equipo dejó de entrar.",
+      "goal": "Descubrir un interés oculto y acordar un pequeño experimento.",
+      "constraints": [
+        "No vendas un upsell en la primera respuesta.",
+        "No culpes al equipo por el bajo uso."
+      ],
+      "facts": [
+        "El uso está plano desde hace tres meses.",
+        "Un equipo dejó de entrar tras una reorganización.",
+        "El nuevo CFO del cliente pide justificar el coste."
+      ],
+      "questions": [
+        "¿Por qué está plano el uso?",
+        "¿Qué pasó tras la reorganización?",
+        "¿Podéis justificar la renovación?"
+      ],
+      "buyer": "Patrocinador del cliente",
+      "opening": "Estamos bien. Solo envía los papeles de renovación.",
+      "reveal": "En realidad, el nuevo CFO pregunta qué valor recibe el equipo. Necesito una historia simple que pueda repetir.",
+      "pushback": "Ese es vuestro proceso de renovación. Necesito algo que pueda mostrar dentro.",
+      "probe": "Dices que el uso está plano. ¿Qué debería concluir?",
+      "objection": "¿Por qué dedicaría tiempo a un experimento si la renovación ya está aprobada?",
+      "accept": "Haz el experimento con el equipo reorganizado y envíame el resultado.",
+      "conditional": "Apoyaré un experimento si traes un antes y después medible.",
+      "decline": "Renovamos como está. Sin experimento.",
+      "model": [
+        "El uso está plano y un equipo dejó de entrar.",
+        "Quiero probar si el nuevo flujo encaja con ese equipo.",
+        "Por ejemplo, podemos hacer un piloto de dos semanas con cinco personas.",
+        "¿Podemos revisar el resultado antes de cerrar la renovación?"
+      ],
+      "concerns": [
+        "El patrocinador oculta presión interna.",
+        "El patrocinador necesita una historia de valor simple.",
+        "El patrocinador no quiere trabajo extra."
+      ],
+      "concern_ok": 0,
+      "clarifiers": [
+        "¿Qué historia de valor le parecería creíble a tu CFO?",
+        "¿Quieres un descuento?",
+        "¿Por qué dejó de entrar el equipo?"
+      ],
+      "clarifier_ok": 0,
+      "hedges": [
+        "Podemos hacer un experimento de dos semanas con cinco personas.",
+        "Garantizamos que el CFO lo aprobará.",
+        "El equipo lo usará si los formamos."
+      ],
+      "hedge_ok": 0,
+      "focus": "negotiation",
+      "difficulty": 2
+    }
+  }
+}
